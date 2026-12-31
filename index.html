@@ -155,13 +155,47 @@
   .chip{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
     border:1px solid var(--line);background:var(--paper);color:var(--sub);
-    font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;
+    font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;min-height:36px;
     cursor:pointer;white-space:nowrap;letter-spacing:-.02em;line-height:1.2;
     transition:background .15s ease,color .15s ease,border-color .15s ease;
   }
   .chip-n{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .chip[aria-pressed="true"] .chip-n{color:rgba(255,255,255,.62)}
+
+  /* ── 내 가게 맞춤 설정 (fit bar) ───────────── */
+  .fit-bar{margin-top:10px}
+  .fit-toggle{
+    width:100%;display:flex;align-items:center;gap:7px;min-height:44px;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:8px 12px;margin:0;cursor:pointer;color:var(--ink-2);text-align:left;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .fit-toggle:hover{border-color:#D8DDE3}
+  .fit-ico{width:16px;height:16px;flex:0 0 16px;color:var(--sub)}
+  .fit-label{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+  .fit-cur{flex:1 1 auto;min-width:0;font-size:12px;font-weight:500;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fit-count{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--emerald-dark);background:var(--emerald-soft);border-radius:6px;padding:2px 6px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fit-chev{width:14px;height:14px;flex:0 0 14px;color:var(--muted);transition:transform .2s ease}
+  .fit-toggle[aria-expanded="true"] .fit-chev{transform:rotate(180deg)}
+  .fit-bar.is-active .fit-toggle{border-color:var(--emerald-line);background:var(--emerald-tint)}
+  .fit-bar.is-active .fit-ico{color:var(--emerald-dark)}
+  .fit-bar.is-active .fit-cur{color:var(--emerald-dark);font-weight:700}
+  .fit-panel{margin-top:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px 11px}
+  .fit-row{display:flex;align-items:flex-start;gap:8px}
+  .fit-row + .fit-row{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
+  .fit-key{flex:0 0 26px;font-size:11.5px;font-weight:700;color:var(--muted);padding-top:9px;line-height:1.3}
+  .fit-opts{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .fit-opt{
+    border:1px solid var(--line);background:var(--paper);color:var(--sub);
+    font-size:12px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;
+    line-height:1.2;white-space:nowrap;letter-spacing:-.02em;min-height:36px;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .fit-opt[aria-pressed="true"]{background:var(--emerald-soft);border-color:var(--emerald-line);color:var(--emerald-dark);font-weight:700}
+  .fit-foot{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .fit-note{flex:1 1 auto;font-size:11px;color:var(--muted);line-height:1.5}
+  .fit-reset{flex:0 0 auto;border:0;background:none;color:var(--sub);font-size:11.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 2px;min-height:36px}
 
   /* ── Cards ─────────────────────────────────── */
   .cards{display:grid;gap:10px;margin-top:4px}
@@ -259,6 +293,23 @@
   .btn-copy svg{width:15px;height:15px;flex:0 0 15px;color:var(--muted)}
   .btn-copy:hover{background:#E8EBEF;color:var(--ink)}
 
+  /* ── Card tool row (복사 · 달력 · 자격 · 카드) ── */
+  .card-tools{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px}
+  .tool{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:52px;border:0;background:var(--fill);color:var(--ink-2);
+    font-size:11px;font-weight:600;letter-spacing:-.02em;line-height:1.2;cursor:pointer;
+    padding:6px 2px;border-radius:12px;white-space:nowrap;min-width:0;
+    transition:background .15s ease;
+  }
+  .tool svg{width:17px;height:17px;flex:0 0 17px;color:var(--sub)}
+  .tool:hover{background:#E8EBEF}
+  .tool:active{transform:translateY(1px)}
+  .tool.tool-accent{background:var(--emerald-tint);color:var(--emerald-dark)}
+  .tool.tool-accent svg{color:var(--emerald-dark)}
+  .tool.tool-accent:hover{background:var(--emerald-soft)}
+  .empty-card .btn-copy{margin:14px auto 0;min-height:38px}
+
   .empty-card{
     margin-top:4px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
     padding:30px 18px;text-align:center;
@@ -333,10 +384,19 @@
   .tl-title{font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.025em;margin:8px 0 2px}
   .tl-note{font-size:12.5px;color:var(--sub);margin:0;line-height:1.55}
   .tl-link{
-    display:inline-flex;align-items:center;gap:4px;margin-top:6px;
+    display:inline-flex;align-items:center;gap:4px;margin-top:0;min-height:36px;
     font-size:12px;font-weight:700;color:var(--emerald-dark);text-decoration:none;
   }
   .tl-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .tl-tag{font-size:10.5px;font-weight:700;color:var(--sub);background:var(--fill);border-radius:6px;padding:2px 6px;line-height:1.4;white-space:nowrap}
+  .tl-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
+  .tl-ics{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--fill);color:var(--ink-2);font-size:11.5px;font-weight:700;border-radius:9px;padding:6px 9px;min-height:36px;cursor:pointer;line-height:1.2;letter-spacing:-.01em}
+  .tl-ics svg{width:13px;height:13px;flex:0 0 13px;color:var(--sub)}
+  .tl-ics:hover{background:#E8EBEF}
+
+  /* ── Calendar category chips ───────────────── */
+  .cal-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 
   /* ── AI tools tab ──────────────────────────── */
   .ai-wrap{margin-top:14px;display:grid;gap:10px}
@@ -474,6 +534,50 @@
   }
   .copy-area:focus{outline:2px solid var(--emerald);outline-offset:1px}
 
+  /* ── 자격 체크 sheet ───────────────────────── */
+  .check-grant{font-size:12px;font-weight:600;color:var(--sub);margin:0 0 10px;line-height:1.5;letter-spacing:-.01em}
+  .ck-q{padding:12px 0 2px;border-top:1px solid var(--line-2);margin-top:10px}
+  .ck-q:first-child{border-top:0;margin-top:0;padding-top:0}
+  .ck-q h3{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 8px;line-height:1.5;letter-spacing:-.02em;display:flex;gap:6px;align-items:flex-start}
+  .ck-num{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:var(--fill);color:var(--sub);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:2px;line-height:1}
+  .ck-opts{display:flex;flex-wrap:wrap;gap:6px}
+  .ck-opt{
+    border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+    font-size:12.5px;font-weight:600;padding:8px 11px;border-radius:11px;cursor:pointer;
+    min-height:38px;line-height:1.3;letter-spacing:-.02em;text-align:left;
+    transition:background .12s ease,border-color .12s ease,color .12s ease;
+  }
+  .ck-opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ck-wait{margin-top:14px;border-radius:14px;padding:13px 15px;background:var(--bg);font-size:12.5px;color:var(--sub);line-height:1.55}
+  .ck-result{margin-top:14px;border-radius:16px;padding:15px 16px;border:1px solid var(--line);background:var(--bg)}
+  .ck-result.good{background:var(--emerald-tint);border-color:var(--emerald-line)}
+  .ck-result.more{background:#F4F5F7;border-color:#DFE3E8}
+  .ck-result.no{background:#F7F8F9;border-color:var(--line)}
+  .ck-verdict{display:flex;align-items:center;gap:7px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;margin:0 0 4px;line-height:1.35}
+  .ck-verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 8px}
+  .ck-result.good .ck-verdict{color:var(--emerald-dark)}
+  .ck-result.more .ck-verdict{color:var(--ink)}
+  .ck-result.no .ck-verdict{color:var(--muted)}
+  .ck-detail{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.6}
+  .ck-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .ck-badge{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--paper);border:1px solid var(--line);color:var(--ink-2);line-height:1.5}
+  .ck-result .btn-primary{margin-top:12px;width:100%}
+  .ck-note{font-size:11.5px;color:var(--muted);margin:12px 2px 0;line-height:1.65}
+
+  /* ── 요약 카드 공유 sheet ──────────────────── */
+  .share-stage{margin-top:4px;background:var(--bg);border-radius:16px;padding:12px;display:grid;place-items:center}
+  .share-stage img{display:block;width:100%;max-width:320px;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 26px -14px rgba(25,31,40,.28);background:#fff}
+  .share-actions{display:flex;gap:8px;margin-top:14px}
+  .share-actions > *{flex:1 1 0}
+  .btn-outline{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);background:var(--fill);
+    padding:11px 14px;border-radius:12px;border:0;cursor:pointer;
+    min-height:44px;letter-spacing:-.02em;line-height:1.3;text-align:center;
+  }
+  .btn-outline:hover{background:#E8EBEF}
+  .share-note{font-size:11.5px;color:var(--muted);margin:12px 2px 0;line-height:1.65}
+
   /* ── Toast ─────────────────────────────────── */
   .toast{
     position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;
@@ -492,6 +596,7 @@
     .fact{grid-template-columns:34px 1fr;gap:7px}
     .card-title{font-size:16px}
     .btn-copy span{display:none}
+    .fit-bar.is-active .fit-label{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
@@ -542,10 +647,35 @@
       <section class="summary" aria-labelledby="summaryTitle">
         <div class="summary-head">
           <h2 class="summary-title" id="summaryTitle">이번 주 핵심 3건</h2>
-          <span class="summary-count">공고·일정 8건 · AI 툴 2개</span>
+          <span class="summary-count" id="summaryCount">공고·일정 8건 · AI 툴 2개</span>
         </div>
         <ol class="summary-list" id="summaryList"></ol>
       </section>
+
+      <!-- 내 가게 맞춤 설정 (업종 · 지역) -->
+      <div class="fit-bar" id="fitBar">
+        <button type="button" class="fit-toggle" id="fitToggle" aria-expanded="false" aria-controls="fitPanel" aria-label="내 가게 맞춤 설정 — 업종·지역 선택">
+          <svg class="fit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+          <span class="fit-label">내 가게 맞춤</span>
+          <span class="fit-cur" id="fitCur">업종·지역 선택</span>
+          <span class="fit-count" id="fitCount" hidden></span>
+          <svg class="fit-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="fit-panel" id="fitPanel" hidden>
+          <div class="fit-row">
+            <span class="fit-key">업종</span>
+            <div class="fit-opts" id="fitIndustry" role="group" aria-label="업종 선택"></div>
+          </div>
+          <div class="fit-row">
+            <span class="fit-key">지역</span>
+            <div class="fit-opts" id="fitRegion" role="group" aria-label="지역 선택"></div>
+          </div>
+          <div class="fit-foot">
+            <span class="fit-note">지금 공고는 모두 전국 대상이에요. 고른 지역은 저장해 두고, 지역 공고가 추가되면 자동으로 걸러져요.</span>
+            <button type="button" class="fit-reset" id="fitReset">초기화</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Filter chips -->
       <div class="chips-wrap" id="chips" role="group" aria-label="공고 필터"></div>
@@ -554,7 +684,8 @@
       <div class="cards" id="grantList"></div>
       <div class="empty-card" id="grantEmpty" hidden>
         <h3>지금은 해당하는 공고가 없어요</h3>
-        <p>다른 필터를 눌러 보거나, 전체 공고를 확인해 보세요.</p>
+        <p>다른 필터를 눌러 보거나, 맞춤 설정을 넓혀 보세요.</p>
+        <button type="button" class="btn-copy" id="emptyFitReset" hidden>맞춤 설정 초기화</button>
       </div>
     </section>
 
@@ -563,9 +694,11 @@
       <header class="page-head">
         <p class="page-kicker">JANUARY 2027</p>
         <h1>1월 캘린더</h1>
-        <p class="desc">이 날짜만 달력에 적어 두세요. 상태 배지는 오늘 날짜(한국 시간) 기준으로 자동으로 바뀝니다.</p>
+        <p class="desc">이 날짜만 달력에 적어 두세요. 1월 달력과 1~3월 주요 일정이 오늘 날짜(한국 시간) 기준으로 자동으로 바뀝니다.</p>
         <span class="today-pill" id="calToday"><i aria-hidden="true"></i><span>오늘</span></span>
       </header>
+
+      <div class="cal-chips" id="calChips" role="group" aria-label="캘린더 일정 분류"></div>
 
       <div class="month" aria-label="2027년 1월 달력">
         <div class="month-head">
@@ -677,10 +810,10 @@
       <p class="foot-disclaimer">
         <strong>공고는 최종 신청 전 반드시 공식 기관 원문을 확인하세요.</strong>
         사장님달력은 정부·공공기관과 무관한 개인 큐레이션입니다. 금액·일정·자격은 공고 원문과 심사 결과에 따라 달라질 수 있으며,
-        대출(정책자금)은 갚아야 하는 돈입니다. 모든 공고·일정은 2027년 1월 1일 기준으로 기업마당·소상공인시장진흥공단·한국환경공단·국세청·고용노동부·배민아카데미·미리캔버스 공식 페이지에서 확인했습니다.
+        대출(정책자금)은 갚아야 하는 돈입니다. 모든 공고·일정은 2027년 1월 1일 기준으로 기업마당·소상공인시장진흥공단·한국환경공단·국세청·국민건강보험공단(사회보험통합징수포털)·고용노동부·배민아카데미·미리캔버스 공식 페이지에서 확인했습니다.
       </p>
       <details class="sources">
-        <summary>이번 호 출처 11곳 보기</summary>
+        <summary>이번 호 출처 12곳 보기</summary>
         <ol>
           <li>기업마당 — 2027년 중소벤처기업부 소상공인 정책자금 융자사업 공고(2026.12.30) · <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599" target="_blank" rel="noopener">bizinfo.go.kr</a></li>
           <li>기업마당 — 2027년 소상공인 고용보험료 지원사업 공고(2026.12.30, 중기부 공고 제2026-710호) · <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128605" target="_blank" rel="noopener">bizinfo.go.kr</a></li>
@@ -688,7 +821,8 @@
           <li>소상공인정책자금 — 2027년 1분기 일시적경영애로자금(대리대출) 접수 안내(2026.12.30) · <a href="https://ols.semas.or.kr/ols/man/SMAN052M/page.do?bltwtrSeq=433&bbsTypeCd=01" target="_blank" rel="noopener">ols.semas.or.kr</a></li>
           <li>소상공인24 희망리턴패키지 — 2027년도 희망리턴패키지 재기사업화(홈플러스 피해 소상공인) 수정 공고(2026.12.23) · <a href="https://www.sbiz.or.kr/nhrp/pblanc/pblancView.do?pblancNo=BB00000540" target="_blank" rel="noopener">sbiz.or.kr</a></li>
           <li>한국환경공단 — 2027년도 친환경 냉매사용기기 교체 지원사업 공고(2026.12.21) · <a href="https://www.keco.or.kr/web/lay1/bbs/S1T17C108/A/18/view.do?article_seq=101171" target="_blank" rel="noopener">keco.or.kr</a></li>
-          <li>국세청 — 2027년 세목별 신고·납부 일정(부가가치세 확정신고·원천세) · <a href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027" target="_blank" rel="noopener">nts.go.kr</a></li>
+          <li>국세청 — 이달의 세무일정(부가가치세 확정신고·원천세·면세사업자 사업장현황신고·지급명세서) · <a href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027" target="_blank" rel="noopener">1월</a> · <a href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=02&taxYear=2027" target="_blank" rel="noopener">2월</a> · <a href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=03&taxYear=2027" target="_blank" rel="noopener">3월</a></li>
+          <li>사회보험통합징수포털(국민건강보험공단) — 4대 사회보험료는 매월 10일까지, 토요일·공휴일이면 다음 날까지 · <a href="https://si4n.nhis.or.kr/popup/notiPopup.html" target="_blank" rel="noopener">si4n.nhis.or.kr</a></li>
           <li>고용노동부 — 2027년 적용 최저임금 고시(제2026-60호, 시급 10,700원) · <a href="https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774" target="_blank" rel="noopener">minimumwage.go.kr</a></li>
           <li>기업마당 — 2027년 중소벤처기업부 소상공인 지원사업 통합공고(공고 제2026-702호) · <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128568" target="_blank" rel="noopener">bizinfo.go.kr</a></li>
           <li>배민아카데미 — 배민 외식업 AI 플레이북 · <a href="https://academy.baemin.com/ai-playbook" target="_blank" rel="noopener">academy.baemin.com</a></li>
@@ -780,6 +914,50 @@
   </div>
 </div>
 
+<!-- ══════════ Eligibility check sheet ══════════ -->
+<div class="sheet-backdrop" id="checkBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="checkTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="checkTitle">3초 자격 체크</h2>
+      <button type="button" class="sheet-close" data-close="checkBackdrop" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="check-grant" id="checkGrant"></p>
+    <p class="sheet-lead">3개 질문에 답하면 바로 알려 드려요.</p>
+    <div id="checkQuestions"></div>
+    <div class="ck-wait" id="checkWait">아직 답하지 않은 질문이 있어요. 3개 질문에 모두 답하면 결과가 나와요.</div>
+    <div class="ck-result" id="checkResult" hidden>
+      <p class="ck-verdict" id="ckVerdict"></p>
+      <p class="ck-detail" id="ckDetail"></p>
+      <div class="ck-badges" id="ckBadges"></div>
+      <a class="btn-primary" id="ckLink" href="#" target="_blank" rel="noopener">공고 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="ck-note">간이 참고용이며 최종 자격은 공식 공고문 기준입니다. 공고문의 기본 요건만 확인하는 체크예요.</p>
+  </div>
+</div>
+
+<!-- ══════════ Share card sheet ══════════ -->
+<div class="sheet-backdrop" id="shareBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="shareTitle">요약 카드 저장</h2>
+      <button type="button" class="sheet-close" id="shareClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="check-grant" id="shareGrant"></p>
+    <div class="share-stage"><img id="shareImg" width="1080" height="1080" alt="요약 카드 미리보기"></div>
+    <div class="share-actions">
+      <button type="button" class="btn-primary" id="shareSave">이미지 저장</button>
+      <button type="button" class="btn-outline" id="shareNow" hidden>공유하기</button>
+    </div>
+    <p class="share-note">1080×1080 정사각 PNG로 저장돼요. 카톡·인스타 스토리·스레드에 바로 붙일 수 있어요.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -800,6 +978,8 @@
       org: '중소벤처기업부 · 소진공',
       type: 'grant',
       typeLabel: '지원금 (환급)',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       start: '2027-01-01',
       deadline: null,
       oneline: '자영업자 고용보험에 가입한 사장님이라면, <strong>매달 내는 보험료의 50~80%를 최대 5년</strong> 돌려받습니다.',
@@ -828,6 +1008,8 @@
       org: '소상공인시장진흥공단',
       type: 'loan',
       typeLabel: '대출 (갚아야 함)',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       start: '2027-01-04',
       deadline: null,
       oneline: '최근 매출이 <strong>15% 이상 줄어든</strong> 사장님이라면 — 1월 4일 오전 10시부터 <strong>최대 7,000만 원</strong>을 정책자금 기준금리로 빌릴 수 있습니다.',
@@ -856,6 +1038,8 @@
       org: '중소벤처기업부 · 소진공',
       type: 'loan',
       typeLabel: '대출 (갚아야 함)',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       start: '2027-01-04',
       deadline: null,
       oneline: '2027년 정책자금 <strong>4조 5,500억 원</strong>이 풀립니다. <strong>대리대출 1월 4일, 직접대출 1월 11일, 성장촉진자금 1월 26일</strong> 접수 시작이에요.',
@@ -884,6 +1068,8 @@
       org: '소상공인24',
       type: 'grant',
       typeLabel: '지원금',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       start: null,
       deadline: '2027-01-08',
       oneline: '홈플러스 기업회생절차 개시(2025.3.4.) 이후 폐업한 홈플러스 입점 소상공인이 대상입니다. 재창업 진단·교육·멘토링에 <strong>국비 최대 1,000만 원</strong>의 사업화자금(자부담 면제)을 더해 줍니다.',
@@ -911,6 +1097,8 @@
       org: '한국환경공단',
       type: 'grant',
       typeLabel: '보조금',
+      industries: ['food', 'retail', 'mfg'],
+      regions: ['전국'],
       start: null,
       deadline: '2027-01-22',
       oneline: '냉장설비·냉장냉동용 냉동기(10RT 이상)를 쓰는 중소·중견기업 사업장이 대상입니다. 자연냉매·저GWP 기기로 바꾸면 <strong>중소기업 70%</strong>(기기별 최대 10억 원·업체별 30억 원, 총 예산 200억 원)을 지원합니다.',
@@ -938,6 +1126,8 @@
       org: '국세청 · 홈택스/손택스',
       type: 'tax',
       typeLabel: '세무',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       statusMode: 'period',
       start: '2027-01-01',
       deadline: '2027-01-25',
@@ -965,6 +1155,8 @@
       org: '고용노동부 (고시 제2026-60호)',
       type: 'labor',
       typeLabel: '노무 · 필수',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       statusMode: 'effective',
       start: '2027-01-01',
       deadline: null,
@@ -992,6 +1184,8 @@
       org: '중소벤처기업부 (공고 제2026-702호)',
       type: 'policy',
       typeLabel: '정책 예고',
+      industries: ['food', 'retail', 'beauty', 'mfg'],
+      regions: ['전국'],
       statusMode: 'notice',
       start: null,
       deadline: null,
@@ -1015,18 +1209,88 @@
     }
   ];
 
+  /* ── 3초 자격 체크 데이터 (공고문의 기본 요건만 · 간이 참고용) ──
+     v: 1 = 공고 대상에 맞음 / 0 = 확인 필요 / -1 = 대상과 다를 수 있음 */
+  var CHECKS = {
+    g1: {
+      questions: [
+        { k: '자영업자 고용보험 가입', q: '자영업자 고용보험에 가입돼 있나요?', opts: [ { t: '네, 가입했어요', v: 1 }, { t: '아직이에요', v: 0 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '상시근로자 5명 미만', q: '상시근로자가 5명 미만인가요? (광업·제조업·건설업·운수업은 10명 미만)', opts: [ { t: '5명 미만이에요', v: 1 }, { t: '5명 이상이에요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '업종별 매출 기준', q: '업종별 매출 기준 이하인가요?', opts: [ { t: '해당돼요', v: 1 }, { t: '기준을 넘어요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] }
+      ]
+    },
+    g2: {
+      questions: [
+        { k: '매출 15% 이상 감소', q: '최근 매출이 직전 기간보다 15% 이상 줄었나요?', opts: [ { t: '네, 15% 이상 줄었어요', v: 1 }, { t: '아니요', v: -1 }, { t: '아직 비교 안 해 봤어요', v: 0 } ] },
+        { k: '소상공인 해당', q: '소상공인기본법상 소상공인(상시근로자 5명 미만 등)인가요?', opts: [ { t: '네', v: 1 }, { t: '아니요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '기존 대출 잔액', q: '기존 일시적경영애로자금 대출 잔액이 있나요?', opts: [ { t: '없어요', v: 1 }, { t: '있어요', v: 0 }, { t: '잘 모르겠어요', v: 0 } ] }
+      ]
+    },
+    g3: {
+      questions: [
+        { k: '소상공인 해당', q: '소상공인기본법상 소상공인인가요?', opts: [ { t: '네', v: 1 }, { t: '아니요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '세금 체납 여부', q: '세금 체납이 없나요? (홈택스에서 확인)', opts: [ { t: '없어요', v: 1 }, { t: '있어요', v: 0 }, { t: '확인 안 해 봤어요', v: 0 } ] },
+        { k: '신용취약자금 대상(신용 839점 이하·업력 90일 이상)', q: '신용점수 839점 이하이거나 업력 90일 이상인가요? (신용취약소상공인자금 기준)', opts: [ { t: '해당해요', v: 1 }, { t: '해당 안 돼요', v: 0 }, { t: '잘 모르겠어요', v: 0 } ] }
+      ]
+    },
+    g4: {
+      questions: [
+        { k: '홈플러스 입점', q: '홈플러스 매장에 입점해 있었나요?', opts: [ { t: '네', v: 1 }, { t: '아니요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '2025.3.4. 이후 폐업', q: '홈플러스 기업회생절차 개시(2025.3.4.) 이후 폐업했나요?', opts: [ { t: '네, 폐업했어요', v: 1 }, { t: '아직 영업 중이에요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '재창업 준비', q: '지금 재창업을 준비하고 있나요?', opts: [ { t: '네, 준비 중이에요', v: 1 }, { t: '생각 중이에요', v: 1 }, { t: '아직 계획은 없어요', v: 0 } ] }
+      ]
+    },
+    g5: {
+      questions: [
+        { k: '냉장설비·냉동기(10RT 이상) 보유', q: '냉장설비·냉장냉동용 냉동기(10RT 이상)를 쓰고 있나요?', opts: [ { t: '네', v: 1 }, { t: '아니요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '중소·중견기업 사업장', q: '사업장이 중소·중견기업인가요?', opts: [ { t: '중소기업', v: 1 }, { t: '중견기업', v: 1 }, { t: '해당 안 돼요', v: -1 }, { t: '잘 모르겠어요', v: 0 } ] },
+        { k: '자연냉매·저GWP 기기 교체 계획', q: '자연냉매·저GWP 기기로 교체할 계획이 있나요?', opts: [ { t: '네, 교체할 계획이에요', v: 1 }, { t: '검토 중이에요', v: 1 }, { t: '아직 계획 없어요', v: 0 } ] }
+      ]
+    }
+  };
+  GRANTS.forEach(function (g) { if (CHECKS[g.id]) g.check = CHECKS[g.id]; });
+
+  /* timeline item cat: 'grant' = 지원금·대출·정책 일정 / 'tax' = 세무·4대보험 고정 일정 */
   var TIMELINE = [
-    { date: '2027-01-01', time: null, kind: 'start', title: '소상공인 고용보험료 지원 접수 시작', note: '예산 소진 시까지', short: '고용보험료 지원(50~80% 환급) 접수 시작', sumNote: '예산 소진 시까지', grant: 'g1', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128605' },
-    { date: '2027-01-01', time: null, kind: 'effective', title: '2027년 최저임금 시급 10,700원 시행', note: '전 업종 동일 적용 · 월 환산 2,236,300원(209시간 기준)', short: '최저임금 10,700원 시행', sumNote: '시급 10,700원 · 월 2,236,300원', grant: 'g7', url: 'https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774' },
-    { date: '2027-01-01', time: null, kind: 'start', title: '2026년 2기 부가가치세 확정신고 시작', note: '개인 일반(7~12월분) · 간이(1년분) · 1.25.(월) 마감 연장 없음', short: '부가세 확정신고 시작', sumNote: '1.25.(월) 마감 · 월요일 연장 없음', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027' },
-    { date: '2027-01-04', time: '10:00', kind: 'start', title: '일시적경영애로자금(대리대출) · 대환대출 · 재해자금 접수 시작', note: '최대 7,000만 원 · 예산 소진 시까지', short: '일시적경영애로자금 접수 시작', sumNote: '10:00 · 최대 7,000만 원', grant: 'g2', url: 'https://ols.semas.or.kr/ols/man/SMAN052M/page.do?bltwtrSeq=433&bbsTypeCd=01' },
-    { date: '2027-01-08', time: '17:00', kind: 'deadline', title: '희망리턴패키지(홈플러스) 신청 마감', note: '국비 최대 1,000만 원 · 재기사업화', short: '희망리턴패키지(홈플러스) 신청 마감', sumNote: '17:00 · 국비 최대 1,000만 원', grant: 'g4', url: 'https://www.sbiz.or.kr/nhrp/pblanc/pblancView.do?pblancNo=BB00000540' },
-    { date: '2027-01-11', time: null, kind: 'deadline', title: '원천세(반기납 포함) 신고·납부 마감', note: '신고·납부 기한 동일 · 홈택스 납부 23:30 마감', short: '원천세 신고·납부 마감', sumNote: '신고·납부 기한 동일 · 홈택스 23:30', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027' },
-    { date: '2027-01-11', time: null, kind: 'start', title: '정책자금 직접대출 접수 시작', note: '신용취약·재도전특별 등', short: '정책자금 직접대출 접수 시작', sumNote: '신용취약·재도전특별 등', grant: 'g3', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599' },
-    { date: '2027-01-22', time: '18:00', kind: 'deadline', title: '친환경 냉매사용기기 교체 신청 마감', note: '기기투자비 중소기업 70%', short: '친환경 냉매사용기기 교체 신청 마감', sumNote: '18:00 · 기기투자비 중소기업 70%', grant: 'g5', url: 'https://www.keco.or.kr/web/lay1/bbs/S1T17C108/A/18/view.do?article_seq=101171' },
-    { date: '2027-01-25', time: null, kind: 'deadline', title: '2026년 2기 부가가치세 확정신고·납부 마감', note: '월요일 마감 연장 없음 · 홈택스 납부 23:30 마감', short: '부가가치세 확정신고 마감', sumNote: '월요일 마감 연장 없음', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027' },
-    { date: '2027-01-26', time: null, kind: 'start', title: '성장촉진자금 접수 시작', note: '연간 운전 2억·시설 10억 원', short: '성장촉진자금 접수 시작', sumNote: '연간 운전 2억·시설 10억 원', grant: 'g3', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599' },
-    { date: '2027-02-26', time: null, kind: 'deadline', title: '2026년 경영안정바우처(기수령분) 사용 마감', note: '2027년 사업에서는 제외 · 기존 수령분만 해당', short: '기수령 경영안정바우처 사용 마감', sumNote: '2027년 사업 제외 · 기수령분만', grant: 'g8', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128568' }
+    { date: '2027-01-01', time: null, kind: 'start', cat: 'grant', title: '소상공인 고용보험료 지원 접수 시작', note: '예산 소진 시까지', short: '고용보험료 지원(50~80% 환급) 접수 시작', sumNote: '예산 소진 시까지', grant: 'g1', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128605' },
+    { date: '2027-01-01', time: null, kind: 'effective', cat: 'grant', title: '2027년 최저임금 시급 10,700원 시행', note: '전 업종 동일 적용 · 월 환산 2,236,300원(209시간 기준)', short: '최저임금 10,700원 시행', sumNote: '시급 10,700원 · 월 2,236,300원', grant: 'g7', url: 'https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774' },
+    { date: '2027-01-01', time: null, kind: 'start', cat: 'tax', tags: ['세무'], title: '2026년 2기 부가가치세 확정신고 시작', note: '개인 일반(7~12월분) · 간이(1년분) · 1.25.(월) 마감 연장 없음', short: '부가세 확정신고 시작', sumNote: '1.25.(월) 마감 · 월요일 연장 없음', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027' },
+    { date: '2027-01-04', time: '10:00', kind: 'start', cat: 'grant', title: '일시적경영애로자금(대리대출) · 대환대출 · 재해자금 접수 시작', note: '최대 7,000만 원 · 예산 소진 시까지', short: '일시적경영애로자금 접수 시작', sumNote: '10:00 · 최대 7,000만 원', grant: 'g2', url: 'https://ols.semas.or.kr/ols/man/SMAN052M/page.do?bltwtrSeq=433&bbsTypeCd=01' },
+    { date: '2027-01-08', time: '17:00', kind: 'deadline', cat: 'grant', title: '희망리턴패키지(홈플러스) 신청 마감', note: '국비 최대 1,000만 원 · 재기사업화', short: '희망리턴패키지(홈플러스) 신청 마감', sumNote: '17:00 · 국비 최대 1,000만 원', grant: 'g4', url: 'https://www.sbiz.or.kr/nhrp/pblanc/pblancView.do?pblancNo=BB00000540' },
+    { date: '2027-01-11', time: null, kind: 'deadline', cat: 'tax', tags: ['세무'], title: '2026년 12월분 원천세(반기납 포함) 신고·납부 마감', note: '2026년 12월분 · 1.10.(일)이 일요일이라 1.11.(월)로 순연 · 홈택스 납부 23:30 마감', short: '원천세 신고·납부 마감', sumNote: '12월분 · 홈택스 23:30', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027' },
+    { date: '2027-01-11', time: null, kind: 'deadline', cat: 'tax', tags: ['4대보험', '고정 일정'], title: '4대보험(국민연금·건강·고용·산재) 2026년 12월분 납부 마감', note: '원래 매월 10일까지 · 1.10.(일)이 일요일이라 1.11.(월)로 순연', short: '4대보험 12월분 납부 마감', sumNote: '10일(일) → 11일(월) 순연', grant: 'g6', url: 'https://si4n.nhis.or.kr/popup/notiPopup.html' },
+    { date: '2027-01-11', time: null, kind: 'start', cat: 'grant', title: '정책자금 직접대출 접수 시작', note: '신용취약·재도전특별 등', short: '정책자금 직접대출 접수 시작', sumNote: '신용취약·재도전특별 등', grant: 'g3', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599' },
+    { date: '2027-01-22', time: '18:00', kind: 'deadline', cat: 'grant', title: '친환경 냉매사용기기 교체 신청 마감', note: '기기투자비 중소기업 70%', short: '친환경 냉매사용기기 교체 신청 마감', sumNote: '18:00 · 기기투자비 중소기업 70%', grant: 'g5', url: 'https://www.keco.or.kr/web/lay1/bbs/S1T17C108/A/18/view.do?article_seq=101171' },
+    { date: '2027-01-25', time: null, kind: 'deadline', cat: 'tax', tags: ['세무'], title: '2026년 2기 부가가치세 확정신고·납부 마감', note: '월요일 마감 연장 없음 · 홈택스 납부 23:30 마감', short: '부가가치세 확정신고 마감', sumNote: '월요일 마감 연장 없음', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027' },
+    { date: '2027-01-26', time: null, kind: 'start', cat: 'grant', title: '성장촉진자금 접수 시작', note: '연간 운전 2억·시설 10억 원', short: '성장촉진자금 접수 시작', sumNote: '연간 운전 2억·시설 10억 원', grant: 'g3', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599' },
+    { date: '2027-02-10', time: null, kind: 'deadline', cat: 'tax', tags: ['세무', '고정 일정'], title: '2027년 1월분 원천세 신고·납부 마감', note: '매월 10일까지 · 소득 지급일이 속하는 달의 다음 달 10일', short: '1월분 원천세 신고·납부 마감', sumNote: '2027년 1월분', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=02&taxYear=2027' },
+    { date: '2027-02-10', time: null, kind: 'deadline', cat: 'tax', tags: ['4대보험', '고정 일정'], title: '4대보험 2027년 1월분 납부 마감', note: '매월 10일까지 · 2.10.(수)는 평일이라 순연 없음', short: '4대보험 1월분 납부 마감', sumNote: '2.10.(수)', grant: 'g6', url: 'https://si4n.nhis.or.kr/popup/notiPopup.html' },
+    { date: '2027-02-10', time: null, kind: 'deadline', cat: 'tax', tags: ['세무', '고정 일정'], title: '2026년 귀속 부가가치세 면세사업자 사업장현황신고 마감', note: '의료·학원·주택임대·농수산물 도소매 등 면세사업자 대상 · 홈택스 신고', short: '면세사업자 사업장현황신고 마감', sumNote: '2026년 귀속', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=02&taxYear=2027' },
+    { date: '2027-02-26', time: null, kind: 'deadline', cat: 'grant', title: '2026년 경영안정바우처(기수령분) 사용 마감', note: '2027년 사업에서는 제외 · 기존 수령분만 해당', short: '기수령 경영안정바우처 사용 마감', sumNote: '2027년 사업 제외 · 기수령분만', grant: 'g8', url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128568' },
+    { date: '2027-03-10', time: null, kind: 'deadline', cat: 'tax', tags: ['세무', '고정 일정'], title: '2027년 2월분 원천세 신고·납부 마감 (반기납 포함)', note: '매월 10일까지 · 3.10.(수)는 평일이라 순연 없음', short: '2월분 원천세 신고·납부 마감', sumNote: '반기납 포함 · 3.10.(수)', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=03&taxYear=2027' },
+    { date: '2027-03-10', time: null, kind: 'deadline', cat: 'tax', tags: ['4대보험', '고정 일정'], title: '4대보험 2027년 2월분 납부 마감', note: '매월 10일까지 · 3.10.(수)는 평일이라 순연 없음', short: '4대보험 2월분 납부 마감', sumNote: '3.10.(수)', grant: 'g6', url: 'https://si4n.nhis.or.kr/popup/notiPopup.html' },
+    { date: '2027-03-10', time: null, kind: 'deadline', cat: 'tax', tags: ['세무·노무', '고정 일정'], title: '2026년 귀속 지급명세서(근로·퇴직·사업·종교인소득) 제출 마감', note: '다음 연도 3월 10일까지 · 홈택스 제출', short: '2026년 귀속 지급명세서 제출 마감', sumNote: '근로·퇴직·사업·종교인소득', grant: 'g6', url: 'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=03&taxYear=2027' }
+  ];
+
+  /* ── 내 가게 맞춤 설정 옵션 ── */
+  var IND_OPTS = [
+    { id: 'all', label: '전체' },
+    { id: 'food', label: '카페·음식' },
+    { id: 'retail', label: '소매·매장' },
+    { id: 'beauty', label: '뷰티·서비스' },
+    { id: 'mfg', label: '제조·기타' }
+  ];
+  var REGION_OPTS = [
+    { id: 'all', label: '전국(전체)' },
+    { id: '서울', label: '서울' },
+    { id: '경기·인천', label: '경기·인천' },
+    { id: '부산·영남', label: '부산·영남' },
+    { id: '충청·강원·호남', label: '충청·강원·호남' }
+  ];
+  var CAL_FILTERS = [
+    { id: 'all', label: '전체' },
+    { id: 'grant', label: '지원금' },
+    { id: 'tax', label: '세무·4대보험' }
   ];
 
   var FILTERS = [
@@ -1038,7 +1302,7 @@
     { id: 'closing', label: '마감임박', test: function (g, st) { return st.key === 'closing'; } }
   ];
 
-  var KEYS = { saved: 'radar.saved.v1', banner: 'radar.banner.dismissed.v1' };
+  var KEYS = { saved: 'radar.saved.v1', banner: 'radar.banner.dismissed.v1', fit: 'radar.fit.v1' };
   var PANELS = {
     home: document.getElementById('panel-home'),
     calendar: document.getElementById('panel-calendar'),
@@ -1046,16 +1310,26 @@
     saved: document.getElementById('panel-saved')
   };
 
-  var state = { filter: 'all', saved: loadSaved(), tab: 'home', lastToday: null, open: {} };
+  var state = { filter: 'all', calFilter: 'all', fit: loadFit(), saved: loadSaved(), tab: 'home', lastToday: null, open: {} };
 
   /* ── DOM refs ── */
   var $ = function (id) { return document.getElementById(id); };
   var bannerEl = $('installBanner');
+  var summaryCountEl = $('summaryCount');
   var summaryListEl = $('summaryList');
+  var fitBarEl = $('fitBar');
+  var fitToggleEl = $('fitToggle');
+  var fitPanelEl = $('fitPanel');
+  var fitCurEl = $('fitCur');
+  var fitCountEl = $('fitCount');
+  var fitIndustryEl = $('fitIndustry');
+  var fitRegionEl = $('fitRegion');
   var chipsEl = $('chips');
   var grantListEl = $('grantList');
   var grantEmptyEl = $('grantEmpty');
+  var emptyFitResetEl = $('emptyFitReset');
   var calTodayEl = $('calToday');
+  var calChipsEl = $('calChips');
   var monthGridEl = $('monthGrid');
   var timelineEl = $('timeline');
   var savedBadgeEl = $('savedBadge');
@@ -1065,6 +1339,8 @@
   var savedCountEl = $('savedCount');
   var sheetBackdrop = $('sheetBackdrop');
   var copyBackdrop = $('copyBackdrop');
+  var checkBackdrop = $('checkBackdrop');
+  var shareBackdrop = $('shareBackdrop');
   var copyArea = $('copyArea');
   var toastEl = $('toast');
   var installNowBtn = $('installNow');
@@ -1075,6 +1351,9 @@
   var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11.5" rx="2.4"/><path d="M15.5 8.5V6.2A1.7 1.7 0 0 0 13.8 4.5H6.2A1.7 1.7 0 0 0 4.5 6.2v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></svg>';
   var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var ICON_ARROW = '<svg class="sum-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 12.6v5M9.5 15.1h5"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg>';
+  var ICON_IMG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><circle cx="8.4" cy="10" r="1.4"/><path d="M4 17l4.6-4.2 3.4 3 3-2.4 4.5 3.8"/></svg>';
 
   /* ── Date helpers (KST, YYYY-MM-DD) ── */
   function kstToday() {
@@ -1102,6 +1381,61 @@
     } catch (e) { return []; }
   }
   function persistSaved() { safeSet(KEYS.saved, JSON.stringify(state.saved)); }
+
+  /* ── 내 가게 맞춤 (업종 · 지역) ── */
+  function loadFit() {
+    var out = { industry: 'all', region: 'all' };
+    var raw = safeGet(KEYS.fit);
+    if (!raw) return out;
+    try {
+      var o = JSON.parse(raw);
+      if (o && IND_OPTS.some(function (x) { return x.id === o.industry; })) out.industry = o.industry;
+      if (o && REGION_OPTS.some(function (x) { return x.id === o.region; })) out.region = o.region;
+    } catch (e) { /* ignore broken value */ }
+    return out;
+  }
+  function persistFit() { safeSet(KEYS.fit, JSON.stringify(state.fit)); }
+  function fitActive() { return state.fit.industry !== 'all' || state.fit.region !== 'all'; }
+  function fitMatch(g) {
+    if (state.fit.industry !== 'all' && (!g.industries || g.industries.indexOf(state.fit.industry) === -1)) return false;
+    if (state.fit.region !== 'all' && (!g.regions || (g.regions.indexOf('전국') === -1 && g.regions.indexOf(state.fit.region) === -1))) return false;
+    return true;
+  }
+  function fitCount() { return GRANTS.filter(fitMatch).length; }
+  function fitLabelOf(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label;
+    return list[0].label;
+  }
+  function renderFitOptions() {
+    fitIndustryEl.innerHTML = IND_OPTS.map(function (o) {
+      return '<button type="button" class="fit-opt" data-fit-ind="' + o.id + '" aria-pressed="false">' + o.label + '</button>';
+    }).join('');
+    fitRegionEl.innerHTML = REGION_OPTS.map(function (o) {
+      return '<button type="button" class="fit-opt" data-fit-reg="' + o.id + '" aria-pressed="false">' + o.label + '</button>';
+    }).join('');
+  }
+  function syncFitPressed() {
+    var a = fitIndustryEl.querySelectorAll('[data-fit-ind]');
+    for (var i = 0; i < a.length; i++) a[i].setAttribute('aria-pressed', a[i].getAttribute('data-fit-ind') === state.fit.industry ? 'true' : 'false');
+    var b = fitRegionEl.querySelectorAll('[data-fit-reg]');
+    for (var j = 0; j < b.length; j++) b[j].setAttribute('aria-pressed', b[j].getAttribute('data-fit-reg') === state.fit.region ? 'true' : 'false');
+  }
+  function updateFitHeader() {
+    var active = fitActive();
+    fitBarEl.classList.toggle('is-active', active);
+    if (active) {
+      var ind = state.fit.industry === 'all' ? '업종 전체' : fitLabelOf(IND_OPTS, state.fit.industry);
+      var reg = state.fit.region === 'all' ? '전국' : fitLabelOf(REGION_OPTS, state.fit.region);
+      fitCurEl.textContent = ind + ' · ' + reg;
+      fitCountEl.textContent = '맞춤 ' + fitCount() + '건';
+      fitCountEl.hidden = false;
+    } else {
+      fitCurEl.textContent = '업종·지역 선택';
+      fitCountEl.textContent = '';
+      fitCountEl.hidden = true;
+    }
+    syncFitPressed();
+  }
 
   /* ── Status logic ── */
   function grantStatus(g, today) {
@@ -1161,6 +1495,7 @@
 
   /* ── Render: key-3 strip ── */
   function renderSummary(today) {
+    if (summaryCountEl) summaryCountEl.textContent = '공고 ' + GRANTS.length + '건 · 일정 ' + TIMELINE.length + '건 · AI 툴 2개';
     var ups = TIMELINE.filter(function (e) { return e.date >= today; }).slice(0, 3);
     if (!ups.length) {
       summaryListEl.innerHTML = '<li class="summary-none">새 공고가 나오면 다음 호에서 정리해 드려요. 아래 지원금 카드와 공식 공고 링크는 그대로 확인할 수 있어요.</li>';
@@ -1180,7 +1515,7 @@
   /* ── Render: filter chips ── */
   function renderChips(today) {
     chipsEl.innerHTML = FILTERS.map(function (f) {
-      var n = GRANTS.filter(function (g) { return f.test(g, grantStatus(g, today)); }).length;
+      var n = GRANTS.filter(function (g) { return fitMatch(g) && f.test(g, grantStatus(g, today)); }).length;
       var pressed = state.filter === f.id;
       return '<button type="button" class="chip" data-filter="' + f.id + '" aria-pressed="' + pressed + '">' + f.label + '<span class="chip-n">' + n + '</span></button>';
     }).join('');
@@ -1220,10 +1555,19 @@
     }
     h += '</div></div>';
     h += '<div class="card-actions">';
-    h += '<button type="button" class="btn-copy" data-copy="' + g.id + '">' + ICON_COPY + '<span>요약 복사</span></button>';
     h += '<a class="btn-primary" href="' + g.primary.url + '" target="_blank" rel="noopener">공고 보기 <span aria-hidden="true">→</span></a>';
     h += '</div>';
+    h += cardToolsHTML(g);
     h += '</article>';
+    return h;
+  }
+  function cardToolsHTML(g) {
+    var h = '<div class="card-tools">';
+    h += '<button type="button" class="tool" data-copy="' + g.id + '">' + ICON_COPY + '<span>요약 복사</span></button>';
+    h += '<button type="button" class="tool" data-ics="' + g.id + '">' + ICON_CAL + '<span>달력 추가</span></button>';
+    if (g.check) h += '<button type="button" class="tool tool-accent" data-check="' + g.id + '">' + ICON_CHECK + '<span>자격 체크</span></button>';
+    h += '<button type="button" class="tool" data-share="' + g.id + '">' + ICON_IMG + '<span>카드 저장</span></button>';
+    h += '</div>';
     return h;
   }
   function getGrant(id) {
@@ -1236,10 +1580,11 @@
   }
   function renderGrants(today) {
     var f = filterById(state.filter);
-    var list = GRANTS.filter(function (g) { return f.test(g, grantStatus(g, today)); });
+    var list = GRANTS.filter(function (g) { return fitMatch(g) && f.test(g, grantStatus(g, today)); });
     grantListEl.innerHTML = list.map(function (g) { return cardHTML(g, today); }).join('');
     grantEmptyEl.hidden = list.length > 0;
     grantListEl.hidden = list.length === 0;
+    emptyFitResetEl.hidden = !fitActive();
   }
 
   /* ── Render: saved tab ── */
@@ -1260,9 +1605,9 @@
     h += '<div class="meta-cell"><dt>' + g.brief.deadlineLabel + '</dt><dd class="is-date">' + g.brief.deadline + '</dd></div>';
     h += '</dl>';
     h += '<div class="card-actions">';
-    h += '<button type="button" class="btn-copy" data-copy="' + g.id + '">' + ICON_COPY + '<span>요약 복사</span></button>';
     h += '<a class="btn-primary" href="' + g.primary.url + '" target="_blank" rel="noopener">공고 보기 <span aria-hidden="true">→</span></a>';
     h += '</div>';
+    h += cardToolsHTML(g);
     h += '</article>';
     return h;
   }
@@ -1307,12 +1652,26 @@
   }
 
   /* ── Render: calendar tab ── */
+  function calShown(ev) {
+    if (state.calFilter === 'all') return true;
+    return (ev.cat || 'grant') === state.calFilter;
+  }
   function renderCalendar(today) {
     var calSpan = calTodayEl.querySelector('span');
     if (calSpan) calSpan.textContent = '오늘 ' + dots(today) + ' (KST) 기준 · 자동 계산';
 
+    // 분류 토글 (전체 · 지원금 · 세무·4대보험)
+    calChipsEl.innerHTML = CAL_FILTERS.map(function (f) {
+      var n = TIMELINE.filter(function (ev) { return f.id === 'all' || (ev.cat || 'grant') === f.id; }).length;
+      return '<button type="button" class="chip" data-calfilter="' + f.id + '" aria-pressed="' + (state.calFilter === f.id) + '">' + f.label + '<span class="chip-n">' + n + '</span></button>';
+    }).join('');
+
+    // 필터에 보이는 일정만 (원래 idx를 함께 보관 — 달력 추가 버튼이 원본을 찾을 수 있게)
+    var shown = [];
+    TIMELINE.forEach(function (ev, idx) { if (calShown(ev)) shown.push({ ev: ev, idx: idx }); });
+
     var evByDate = {};
-    TIMELINE.forEach(function (ev) { (evByDate[ev.date] = evByDate[ev.date] || []).push(ev); });
+    shown.forEach(function (it) { (evByDate[it.ev.date] = evByDate[it.ev.date] || []).push(it.ev); });
     var firstDow = new Date(Date.UTC(2027, 0, 1)).getUTCDay();
     var wds = ['일', '월', '화', '수', '목', '금', '토'];
     var html = wds.map(function (w, i) {
@@ -1343,22 +1702,28 @@
 
     // '다음 일정' = 오늘보다 뒤에 오는 가장 가까운 일정 (오늘 일정은 pill로 따로 표시)
     var nextEv = null;
-    for (var i = 0; i < TIMELINE.length; i++) {
-      if (TIMELINE[i].date > today) { nextEv = TIMELINE[i]; break; }
+    for (var i = 0; i < shown.length; i++) {
+      if (shown[i].ev.date > today) { nextEv = shown[i].ev; break; }
     }
-    timelineEl.innerHTML = TIMELINE.map(function (ev, idx) {
+    timelineEl.innerHTML = shown.map(function (it) {
+      var ev = it.ev, idx = it.idx;
       var st = timelineStatus(ev, today);
       var m = parseInt(ev.date.slice(5, 7), 10);
       var dd = ev.date.slice(8, 10);
       var isNext = !!(nextEv && ev.date === nextEv.date);
       var cls = 'tl-item ' + ev.kind + (isNext ? ' is-next' : '');
-      return '<article class="' + cls + '" id="tl-' + ev.date + '-' + idx + '" data-date="' + ev.date + '" data-grant="' + ev.grant + '">' +
+      var tags = (ev.tags && ev.tags.length) ? '<div class="tl-tags">' + ev.tags.map(function (t) { return '<span class="tl-tag">' + t + '</span>'; }).join('') + '</div>' : '';
+      return '<article class="' + cls + '" id="tl-' + ev.date + '-' + idx + '" data-date="' + ev.date + '" data-grant="' + ev.grant + '" data-cat="' + (ev.cat || 'grant') + '">' +
         '<div class="tl-date" aria-hidden="true"><span class="tl-mon">' + m + '월</span><span class="tl-day">' + dd + '</span><span class="tl-wd">' + wdOf(ev.date) + '요일</span></div>' +
         '<div class="tl-body">' +
           '<div class="tl-top"><span class="badge ' + st.tone + '">' + st.label + '</span>' + (ev.time ? '<span class="tl-time">' + ev.time + '</span>' : '') + (isNext ? '<span class="tl-next">다음 일정</span>' : '') + '</div>' +
           '<h3 class="tl-title">' + ev.title + '</h3>' +
+          tags +
           '<p class="tl-note">' + ev.note + '</p>' +
-          '<a class="tl-link" href="' + ev.url + '" target="_blank" rel="noopener">공식 공고 보기 <span aria-hidden="true">→</span></a>' +
+          '<div class="tl-actions">' +
+            '<a class="tl-link" href="' + ev.url + '" target="_blank" rel="noopener">공식 안내 보기 <span aria-hidden="true">→</span></a>' +
+            '<button type="button" class="tl-ics" data-ics-ev="' + idx + '" aria-label="' + ev.title + ' 달력에 추가">' + ICON_CAL + '<span>달력 추가</span></button>' +
+          '</div>' +
         '</div>' +
       '</article>';
     }).join('');
@@ -1480,8 +1845,9 @@
     if (!g) return;
     var today = kstToday();
     var f = filterById(state.filter);
-    if (!f.test(g, grantStatus(g, today))) {
+    if (!fitMatch(g) || !f.test(g, grantStatus(g, today))) {
       state.filter = 'all';
+      if (!fitMatch(g)) { state.fit = { industry: 'all', region: 'all' }; persistFit(); updateFitHeader(); }
       renderChips(today);
       renderGrants(today);
     }
@@ -1492,6 +1858,393 @@
     void card.offsetWidth;
     card.classList.add('flash');
     setTimeout(function () { card.classList.remove('flash'); }, 1400);
+  }
+
+  /* ── .ics (RFC 5545) calendar export ── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function icsEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r\n|\r|\n/g, '\\n');
+  }
+  // RFC 5545 line folding: max 75 octets per line, continuation lines start with a space.
+  function icsFold(line) {
+    var out = [], cur = '', bytes = 0, limit = 75;
+    for (var i = 0; i < line.length; i++) {
+      var code = line.charCodeAt(i), ch = line.charAt(i), len;
+      if (code >= 0xD800 && code <= 0xDBFF && i + 1 < line.length) { ch += line.charAt(i + 1); len = 4; i++; }
+      else if (code < 0x80) len = 1;
+      else if (code < 0x800) len = 2;
+      else len = 3;
+      if (bytes + len > limit) { out.push(cur); cur = ' ' + ch; bytes = 1 + len; }
+      else { cur += ch; bytes += len; }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function icsDate(ymd) { return ymd.replace(/-/g, ''); }
+  function icsNextDate(ymd) {
+    var d = new Date(ymdToUTC(ymd) + 86400000);
+    return '' + d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+  }
+  function icsStamp() {
+    var d = new Date();
+    return '' + d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' +
+      pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z';
+  }
+  function buildIcs(o) {
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//사장님달력//소상공인 레이더//KO',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + o.uid,
+      'DTSTAMP:' + icsStamp(),
+      'DTSTART;VALUE=DATE:' + icsDate(o.date),
+      'DTEND;VALUE=DATE:' + icsNextDate(o.date),
+      'SUMMARY:' + icsEsc(o.summary),
+      'DESCRIPTION:' + icsEsc(o.desc),
+      'URL:' + o.url,
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEsc(o.alarm || o.summary),
+      'TRIGGER:-P3D',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+  function downloadBlob(name, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function grantIcsSpec(g) {
+    if (g.deadline) return { date: g.deadline, summary: '마감 · ' + g.title };
+    if (g.start) {
+      var eff = g.statusMode === 'effective';
+      return { date: g.start, summary: (eff ? '시행 · ' : '접수 시작 · ') + g.title };
+    }
+    return null;
+  }
+  function addGrantIcs(id) {
+    var g = getGrant(id);
+    if (!g) return;
+    var spec = grantIcsSpec(g);
+    if (!spec) { showToast('고정 마감일이 없는 예고 안내예요'); return; }
+    var desc = [
+      '[사장님달력] ' + g.title,
+      '기관: ' + g.org,
+      '대상: ' + g.brief.target,
+      '혜택: ' + g.brief.benefit,
+      g.brief.deadlineLabel + ': ' + g.brief.deadline,
+      '공식 공고: ' + g.primary.url,
+      '※ 최종 확인은 공식 공고 원문에서 하세요.'
+    ].join('\n');
+    var ics = buildIcs({
+      uid: 'sajangnim-calendar-' + g.id + '-' + icsDate(spec.date) + '@sbiz-radar',
+      date: spec.date,
+      summary: spec.summary,
+      desc: desc,
+      url: g.primary.url,
+      alarm: 'D-3 알림 · ' + spec.summary
+    });
+    downloadBlob('사장님달력-' + g.id + '-' + spec.date + '.ics', new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    showToast('달력 파일(.ics)을 내려받았어요 · 열면 일정에 추가돼요');
+  }
+  function addTimelineIcs(idx) {
+    var ev = TIMELINE[idx];
+    if (!ev) return;
+    var desc = [
+      ev.title + (ev.time ? ' (' + ev.time + ')' : ''),
+      ev.note || '',
+      '',
+      '공식 안내: ' + ev.url,
+      '※ 사장님달력 · 소상공인 레이더에서 저장한 일정입니다. 최종 확인은 공식 안내 원문에서 하세요.'
+    ].join('\n');
+    var ics = buildIcs({
+      uid: 'sajangnim-calendar-tl-' + ev.date + '-' + idx + '@sbiz-radar',
+      date: ev.date,
+      summary: ev.title,
+      desc: desc,
+      url: ev.url,
+      alarm: 'D-3 알림 · ' + ev.title
+    });
+    downloadBlob('사장님달력-일정-' + ev.date + '-' + (idx + 1) + '.ics', new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    showToast('달력 파일(.ics)을 내려받았어요 · 열면 일정에 추가돼요');
+  }
+
+  /* ── 3초 자격 체크 ── */
+  var checkState = { id: null, answers: [] };
+  function openCheck(id) {
+    var g = getGrant(id);
+    if (!g || !g.check) return;
+    var qs = g.check.questions;
+    checkState.id = id;
+    checkState.answers = qs.map(function () { return -1; });
+    $('checkGrant').textContent = g.title;
+    $('checkQuestions').innerHTML = qs.map(function (q, qi) {
+      return '<div class="ck-q" data-q="' + qi + '"><h3><span class="ck-num" aria-hidden="true">' + (qi + 1) + '</span><span>' + q.q + '</span></h3>' +
+        '<div class="ck-opts" role="group" aria-label="질문 ' + (qi + 1) + '">' +
+        q.opts.map(function (o, oi) {
+          return '<button type="button" class="ck-opt" data-ck-q="' + qi + '" data-ck-o="' + oi + '" aria-pressed="false">' + o.t + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    $('ckLink').href = g.primary.url;
+    updateCheckResult();
+    openSheet(checkBackdrop, checkBackdrop.querySelector('.sheet-close'));
+  }
+  function updateCheckResult() {
+    var g = getGrant(checkState.id);
+    if (!g) return;
+    var qs = g.check.questions;
+    var complete = checkState.answers.every(function (a) { return a !== -1; });
+    var wait = $('checkWait'), res = $('checkResult');
+    if (!complete) { wait.hidden = false; res.hidden = true; return; }
+    wait.hidden = true;
+    res.hidden = false;
+    var vals = checkState.answers.map(function (a, i) { return qs[i].opts[a].v; });
+    var tone, verdict, detail, bad = [];
+    if (vals.indexOf(-1) !== -1) {
+      tone = 'no'; verdict = '해당되지 않을 수 있어요';
+      detail = '공고 대상과 맞지 않는 조건이 있어요. 예외 기준이 있는지 공고문을 꼭 확인해 보세요.';
+      checkState.answers.forEach(function (a, i) { if (qs[i].opts[a].v === -1) bad.push('대상 아님 · ' + qs[i].k); });
+    } else if (vals.indexOf(0) !== -1) {
+      tone = 'more'; verdict = '추가 확인 필요';
+      detail = '아직 확인이 필요한 항목이 있어요. 아래 항목을 공고문에서 확인해 보세요.';
+      checkState.answers.forEach(function (a, i) { if (qs[i].opts[a].v === 0) bad.push('확인 필요 · ' + qs[i].k); });
+    } else {
+      tone = 'good'; verdict = '신청 가능해 보여요';
+      detail = '입력한 조건이 모두 공고 대상에 맞아요. 최종 자격과 제출 서류는 공식 공고문에서 확인하세요.';
+    }
+    res.className = 'ck-result ' + tone;
+    $('ckVerdict').textContent = verdict;
+    $('ckDetail').textContent = detail;
+    $('ckBadges').innerHTML = bad.map(function (b) { return '<span class="ck-badge">' + b + '</span>'; }).join('');
+  }
+
+  /* ── 요약 카드 (1080×1080 canvas PNG) ── */
+  var shareState = { id: null, fileName: '', blob: null, file: null };
+  function canvasRoundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+    text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    var words = text ? text.split(' ') : [];
+    var lines = [], cur = '', i, part;
+    function splitLong(word) {
+      var p = '';
+      for (var k = 0; k < word.length; k++) {
+        if (p && ctx.measureText(p + word.charAt(k)).width > maxWidth) { lines.push(p); p = word.charAt(k); }
+        else p += word.charAt(k);
+      }
+      return p;
+    }
+    for (i = 0; i < words.length; i++) {
+      var cand = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(cand).width <= maxWidth) { cur = cand; continue; }
+      if (cur) { lines.push(cur); cur = ''; }
+      if (ctx.measureText(words[i]).width <= maxWidth) cur = words[i];
+      else cur = splitLong(words[i]);
+    }
+    if (cur) lines.push(cur);
+    // avoid a lonely 1–2 character widow on the last line (e.g. "… 10억" / "원")
+    if (lines.length >= 2 && lines[lines.length - 1].length <= 2) {
+      var li = lines.length - 1;
+      var prev = lines[li - 1].split(' ');
+      if (prev.length > 1) {
+        var moved = prev.pop();
+        var joined = moved + ' ' + lines[li];
+        if (ctx.measureText(joined).width <= maxWidth) {
+          lines[li - 1] = prev.join(' ');
+          lines[li] = joined;
+        }
+      }
+    }
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      part = lines[maxLines - 1];
+      while (part.length && ctx.measureText(part + '…').width > maxWidth) part = part.slice(0, -1);
+      lines[maxLines - 1] = part + '…';
+    }
+    return lines;
+  }
+  function buildShareCanvas(g, today) {
+    var W = 1080, H = 1080, PAD = 84;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var st = grantStatus(g, today);
+    var SANS = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    var INK = '#191F28', SUB = '#4E5968', MUTED = '#8B95A1', LINE = '#EAECEF', FILL = '#F2F4F6';
+    var EM = '#059669', EM_D = '#047857', EM_SOFT = '#E8F7F1', EM_LINE = '#C6EBDD';
+    ctx.textBaseline = 'top';
+    // white canvas + subtle emerald accent bar
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = EM; ctx.fillRect(0, 0, W, 12);
+    // header lockup: mini logo + 사장님달력 · 소상공인 레이더
+    canvasRoundRect(ctx, PAD, 92, 56, 56, 16); ctx.fillStyle = EM; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(PAD + 28, 120, 17, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(PAD + 28, 120); ctx.lineTo(PAD + 40, 108); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(PAD + 28, 120, 4, 0, Math.PI * 2); ctx.fill();
+    var hx = PAD + 56 + 16;
+    ctx.fillStyle = INK; ctx.font = '800 40px ' + SANS;
+    ctx.fillText('사장님달력', hx, 104);
+    var w1 = ctx.measureText('사장님달력').width;
+    ctx.fillStyle = MUTED; ctx.font = '500 31px ' + SANS;
+    ctx.fillText(' · 소상공인 레이더', hx + w1, 110);
+    // D-Day pill (top right)
+    var pillTone = st.tone === 'red' ? { bg: '#FFF1F2', fg: '#E11D48', line: '#FECDD6' }
+      : st.tone === 'emerald' ? { bg: EM_SOFT, fg: EM_D, line: EM_LINE }
+      : st.tone === 'gray' ? { bg: FILL, fg: MUTED, line: LINE }
+      : { bg: FILL, fg: SUB, line: LINE };
+    ctx.font = '800 31px ' + SANS;
+    var ptxt = st.badge;
+    var pw = ctx.measureText(ptxt).width + 52, ph = 58;
+    var px = W - PAD - pw, py = 91;
+    canvasRoundRect(ctx, px, py, pw, ph, 29); ctx.fillStyle = pillTone.bg; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = pillTone.line; ctx.stroke();
+    ctx.fillStyle = pillTone.fg; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    ctx.fillText(ptxt, px + pw / 2, py + ph / 2 + 1);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    // hairline
+    ctx.fillStyle = LINE; ctx.fillRect(PAD, 196, W - PAD * 2, 2);
+    // agency / org
+    ctx.fillStyle = SUB; ctx.font = '600 34px ' + SANS;
+    ctx.fillText(g.org, PAD, 230);
+    // deadline box (anchored above footer)
+    var boxW = W - PAD * 2;
+    ctx.font = '800 46px ' + SANS;
+    var dLines = wrapCanvasLines(ctx, g.brief.deadline, boxW - 76, 2);
+    var boxH = 30 + 34 + 16 + dLines.length * 60 + 24;
+    var boxY = 958 - boxH;
+    canvasRoundRect(ctx, PAD, boxY, boxW, boxH, 26); ctx.fillStyle = FILL; ctx.fill();
+    ctx.fillStyle = EM_D; ctx.font = '800 30px ' + SANS;
+    ctx.fillText(g.brief.deadlineLabel, PAD + 38, boxY + 28);
+    ctx.fillStyle = INK; ctx.font = '800 46px ' + SANS;
+    dLines.forEach(function (ln, i) { ctx.fillText(ln, PAD + 38, boxY + 28 + 34 + 14 + i * 60); });
+    // title (shrink to 62px if it would need 3 lines at 72px)
+    var tFont = 72, tLH = 92, tTop = 304;
+    ctx.font = '800 ' + tFont + 'px ' + SANS;
+    var tLines = wrapCanvasLines(ctx, g.title, W - PAD * 2, 3);
+    if (tLines.length > 2) {
+      ctx.font = '800 62px ' + SANS;
+      var t62 = wrapCanvasLines(ctx, g.title, W - PAD * 2, 3);
+      tFont = 62; tLH = 80; tLines = t62;
+    }
+    ctx.fillStyle = INK; ctx.font = '800 ' + tFont + 'px ' + SANS;
+    tLines.forEach(function (ln, i) { ctx.fillText(ln, PAD, tTop + i * tLH); });
+    var by = tTop + tLines.length * tLH + 30;
+    // key benefit
+    var maxB = Math.max(1, Math.min(3, Math.floor((boxY - 36 - by) / 66)));
+    ctx.font = '700 46px ' + SANS;
+    ctx.fillStyle = EM_D;
+    var bLines = wrapCanvasLines(ctx, g.brief.short || g.brief.benefit, W - PAD * 2, maxB);
+    bLines.forEach(function (ln, i) { ctx.fillText(ln, PAD, by + i * 66); });
+    // footer
+    ctx.fillStyle = LINE; ctx.fillRect(PAD, 992, W - PAD * 2, 2);
+    ctx.fillStyle = MUTED; ctx.font = '500 26px ' + SANS; ctx.textBaseline = 'top';
+    ctx.fillText('사장님달력 · 제2호', PAD, 1016);
+    ctx.textAlign = 'right';
+    ctx.fillText('hiokk2026-cloud.github.io/sbiz-radar', W - PAD, 1016);
+    ctx.textAlign = 'left';
+    return cv;
+  }
+  function renderShareSheet(g, today) {
+    var canvas;
+    try { canvas = buildShareCanvas(g, today); } catch (e) { showToast('카드 이미지를 만들지 못했어요'); return; }
+    shareState.id = g.id;
+    shareState.fileName = '사장님달력-' + g.id + '-카드.png';
+    shareState.blob = null;
+    shareState.file = null;
+    $('shareGrant').textContent = g.title;
+    var img = $('shareImg');
+    img.src = canvas.toDataURL('image/png');
+    img.alt = g.title + ' 요약 카드';
+    var shareBtn = $('shareNow');
+    shareBtn.hidden = true;
+    openSheet(shareBackdrop, $('shareClose'));
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        shareState.blob = blob;
+        try {
+          var file = new File([blob], shareState.fileName, { type: 'image/png' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            shareState.file = file;
+            if (shareState.id === g.id) shareBtn.hidden = false;
+          }
+        } catch (e) { /* Web Share stays hidden */ }
+      }, 'image/png');
+    }
+  }
+  function openShare(id) {
+    var g = getGrant(id);
+    if (!g) return;
+    var today = kstToday();
+    var loads = [];
+    if (document.fonts && document.fonts.load) {
+      try {
+        loads.push(document.fonts.load('800 72px "Noto Sans KR"', '사장님달력'));
+        loads.push(document.fonts.load('700 46px "Noto Sans KR"', '기기투자비'));
+        loads.push(document.fonts.load('600 34px "Noto Sans KR"', '중소벤처기업부'));
+      } catch (e) { /* font loading is optional */ }
+    }
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    Promise.all([ready].concat(loads)).catch(function () {}).then(function () {
+      if (shareState.id === id && shareBackdrop.classList.contains('open')) return; // already showing this one
+      renderShareSheet(g, today);
+    });
+  }
+  function saveShareCard() {
+    if (!shareState.blob) { showToast('이미지를 준비 중이에요 · 잠시 후 다시 눌러 주세요'); return; }
+    downloadBlob(shareState.fileName, shareState.blob);
+    showToast('요약 카드 PNG를 저장했어요');
+  }
+  function shareCardNow() {
+    if (!shareState.file) return;
+    var g = getGrant(shareState.id);
+    try {
+      navigator.share({ files: [shareState.file], title: '사장님달력', text: g ? g.title : '' }).catch(function () {});
+    } catch (e) { /* user cancelled or unsupported */ }
+  }
+
+  /* ── 내 가게 맞춤 actions ── */
+  function pickFit(kind, id) {
+    if (kind === 'industry') state.fit.industry = id; else state.fit.region = id;
+    persistFit();
+    updateFitHeader();
+    var today = kstToday();
+    renderChips(today);
+    renderGrants(today);
+  }
+  function resetFit() {
+    state.fit = { industry: 'all', region: 'all' };
+    persistFit();
+    updateFitHeader();
+    var today = kstToday();
+    renderChips(today);
+    renderGrants(today);
   }
 
   /* ── Render everything ── */
@@ -1523,6 +2276,20 @@
     renderGrants(today);
   });
 
+  fitToggleEl.addEventListener('click', function () {
+    var willOpen = fitPanelEl.hidden;
+    fitPanelEl.hidden = !willOpen;
+    fitToggleEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+  $('fitReset').addEventListener('click', function () { resetFit(); showToast('맞춤 설정을 초기화했어요'); });
+  emptyFitResetEl.addEventListener('click', function () { resetFit(); });
+  calChipsEl.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if (!chip) return;
+    state.calFilter = chip.getAttribute('data-calfilter');
+    renderCalendar(kstToday());
+  });
+
   // save / copy / accordion / summary jump / sheet close / calendar day (delegated)
   document.addEventListener('click', function (e) {
     var sumBtn = e.target.closest ? e.target.closest('[data-goto-grant]') : null;
@@ -1545,6 +2312,29 @@
       if (g) copyText(grantCopyText(g, kstToday()), '요약을 복사했어요 · 카톡·스레드에 붙여넣기');
       return;
     }
+    var ckOpt = e.target.closest ? e.target.closest('[data-ck-q]') : null;
+    if (ckOpt) {
+      var qi = parseInt(ckOpt.getAttribute('data-ck-q'), 10);
+      var oi = parseInt(ckOpt.getAttribute('data-ck-o'), 10);
+      checkState.answers[qi] = oi;
+      var group = ckOpt.parentNode;
+      var opts = group.querySelectorAll('.ck-opt');
+      for (var k = 0; k < opts.length; k++) opts[k].setAttribute('aria-pressed', opts[k] === ckOpt ? 'true' : 'false');
+      updateCheckResult();
+      return;
+    }
+    var checkBtn = e.target.closest ? e.target.closest('[data-check]') : null;
+    if (checkBtn) { openCheck(checkBtn.getAttribute('data-check')); return; }
+    var icsBtn = e.target.closest ? e.target.closest('[data-ics]') : null;
+    if (icsBtn) { addGrantIcs(icsBtn.getAttribute('data-ics')); return; }
+    var icsEvBtn = e.target.closest ? e.target.closest('[data-ics-ev]') : null;
+    if (icsEvBtn) { addTimelineIcs(parseInt(icsEvBtn.getAttribute('data-ics-ev'), 10)); return; }
+    var shareCardBtn = e.target.closest ? e.target.closest('[data-share]') : null;
+    if (shareCardBtn) { openShare(shareCardBtn.getAttribute('data-share')); return; }
+    var fitIndBtn = e.target.closest ? e.target.closest('[data-fit-ind]') : null;
+    if (fitIndBtn) { pickFit('industry', fitIndBtn.getAttribute('data-fit-ind')); return; }
+    var fitRegBtn = e.target.closest ? e.target.closest('[data-fit-reg]') : null;
+    if (fitRegBtn) { pickFit('region', fitRegBtn.getAttribute('data-fit-reg')); return; }
     var closeBtn = e.target.closest ? e.target.closest('[data-close]') : null;
     if (closeBtn) { closeSheet($(closeBtn.getAttribute('data-close'))); return; }
     var dayBtn = e.target.closest ? e.target.closest('.day.has-ev') : null;
@@ -1578,11 +2368,13 @@
   $('sheetClose').addEventListener('click', function () { closeSheet(sheetBackdrop); });
   sheetBackdrop.addEventListener('click', function (e) { if (e.target === sheetBackdrop) closeSheet(sheetBackdrop); });
   copyBackdrop.addEventListener('click', function (e) { if (e.target === copyBackdrop) closeSheet(copyBackdrop); });
+  checkBackdrop.addEventListener('click', function (e) { if (e.target === checkBackdrop) closeSheet(checkBackdrop); });
+  shareBackdrop.addEventListener('click', function (e) { if (e.target === shareBackdrop) closeSheet(shareBackdrop); });
+  $('shareClose').addEventListener('click', function () { closeSheet(shareBackdrop); });
+  $('shareSave').addEventListener('click', saveShareCard);
+  $('shareNow').addEventListener('click', shareCardNow);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (sheetOpenEl === sheetBackdrop) closeSheet(sheetBackdrop);
-      else if (sheetOpenEl === copyBackdrop) closeSheet(copyBackdrop);
-    }
+    if (e.key === 'Escape' && sheetOpenEl) closeSheet(sheetOpenEl);
   });
   $('copySelectAll').addEventListener('click', function () {
     copyArea.focus(); copyArea.select();
@@ -1613,6 +2405,8 @@
 
   /* ── Init ── */
   if (safeGet(KEYS.banner) === '1') bannerEl.hidden = true;
+  renderFitOptions();
+  updateFitHeader();
   renderAll();
   setTab(tabFromHash(), { keepScroll: true });
 
