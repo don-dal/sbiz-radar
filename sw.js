@@ -1,6 +1,6 @@
 /* 소상공인 돈 되는 레이더 — lightweight PWA shell service worker.
    Runs only on HTTPS or localhost. index.html itself works on file:// without this file. */
-var CACHE = 'radar-shell-v1';
+var CACHE = 'radar-shell-v2';
 var SHELL = [
   './',
   './index.html',
