@@ -1,6 +1,6 @@
-/* 소상공인 돈 되는 레이더 — lightweight PWA shell service worker.
+/* 사장님달력 — lightweight PWA shell service worker.
    Runs only on HTTPS or localhost. index.html itself works on file:// without this file. */
-var CACHE = 'radar-shell-v3';
+var CACHE = 'radar-shell-v4';
 var SHELL = [
   './',
   './index.html',
