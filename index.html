@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>사장님달력 · 제2호</title>
-<meta name="description" content="매일 3분, 놓치면 손해인 지원금과 필수 일정을 추려 드려요. 제2호 — 2027년 1월 1일 기준 소상공인 지원금 5건 + 세무·노무·정책 예고 3건 + 무료 AI 툴 2개. 저장·요약 복사·D-Day 자동 계산.">
+<title>사장님달력 · 소상공인 지원금 달력 · 사장님 세무 일정</title>
+<meta name="description" content="매일 3분, 놓치면 손해인 2027 소상공인 지원금 달력과 사장님 세무·4대보험 일정을 한눈에. 고용보험료 지원, 정책자금, 부가세·원천세·최저임금 10,700원, D-Day·폰 달력(.ics)·3초 자격 체크.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hiokk2026-cloud.github.io/sbiz-radar/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="사장님달력">
+<meta property="og:title" content="사장님달력 · 소상공인 지원금 달력 · 사장님 세무 일정">
+<meta property="og:description" content="매일 3분, 놓치면 손해인 2027 소상공인 지원금 달력과 사장님 세무·4대보험 일정을 한눈에. 고용보험료 지원, 정책자금, 부가세·원천세·최저임금 10,700원, D-Day·폰 달력(.ics)·3초 자격 체크.">
+<meta property="og:url" content="https://hiokk2026-cloud.github.io/sbiz-radar/">
+<meta property="og:image" content="https://hiokk2026-cloud.github.io/sbiz-radar/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="사장님달력 앱 아이콘">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사장님달력 · 소상공인 지원금 달력 · 사장님 세무 일정">
+<meta name="twitter:description" content="매일 3분, 놓치면 손해인 2027 소상공인 지원금 달력과 사장님 세무·4대보험 일정을 한눈에. 고용보험료 지원, 정책자금, 부가세·원천세·최저임금 10,700원, D-Day·폰 달력(.ics)·3초 자격 체크.">
+<meta name="twitter:image" content="https://hiokk2026-cloud.github.io/sbiz-radar/icon-512.png">
 <meta name="theme-color" content="#F5F6F8">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
@@ -112,6 +128,7 @@
   }
   .headline .hl{color:var(--emerald)}
   .subtitle{font-size:13.5px;color:var(--sub);margin:0;font-weight:500;line-height:1.55}
+  .head-fresh{font-size:11px;color:var(--muted);margin:7px 0 0;font-weight:500;line-height:1.5;letter-spacing:-.005em}
 
   /* ── Panels ────────────────────────────────── */
   main{padding-bottom:8px}
@@ -272,6 +289,15 @@
   .sub-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
   .sub-links a{font-size:12px;color:var(--sub);font-weight:500;text-decoration:underline;text-underline-offset:3px}
   .sub-links a:hover{color:var(--emerald-dark)}
+  .verify{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;line-height:1.5;color:var(--sub)}
+  .verify-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;line-height:1.5;white-space:nowrap}
+  .verify-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 5px}
+  .verify-pill.auto{background:var(--emerald-soft);color:var(--emerald-dark)}
+  .verify-pill.manual{background:var(--fill);color:var(--ink-2)}
+  .verify-date{font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .verify-src{margin-left:auto;font-weight:700;color:var(--emerald-dark);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .verify-src:hover{color:var(--emerald-deep)}
+  .verify-note{flex:1 0 100%;margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
 
   .card-actions{display:flex;align-items:center;gap:8px;margin-top:14px}
   .btn-primary{
@@ -334,9 +360,26 @@
     background:var(--paper);border:1px solid var(--line);border-radius:20px;
     padding:16px 12px 10px;margin-top:16px;
   }
-  .month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 8px}
-  .month-head h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-.025em}
-  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:500}
+  .month-head{display:flex;flex-direction:column;gap:7px;padding:0 6px 8px}
+  .month-nav{display:flex;align-items:center;gap:4px;min-width:0}
+  .month-nav h2{flex:1 1 auto;text-align:center;font-size:15px;font-weight:800;margin:0;letter-spacing:-.025em;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mnav{
+    flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+    border-radius:10px;font-size:19px;font-weight:600;line-height:1;cursor:pointer;padding:0 0 2px;
+    transition:background .15s ease,border-color .15s ease,transform .1s ease;
+  }
+  .mnav:hover{background:var(--fill);border-color:#D8DDE3}
+  .mnav:active{transform:translateY(1px)}
+  .mnav-jump{
+    flex:0 0 auto;height:32px;padding:0 11px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--emerald-line);background:var(--emerald-tint);color:var(--emerald-dark);
+    font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .mnav-jump:hover{background:var(--emerald-soft)}
+  .mnav-jump.is-current{background:var(--paper);border-color:var(--line);color:var(--muted)}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:500;padding:0 1px}
   .legend span{display:inline-flex;align-items:center;gap:4px}
   .dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex:0 0 5px}
   .dot.start{background:var(--emerald)}
@@ -450,6 +493,8 @@
   }
   .foot-disclaimer{font-size:12px;color:var(--sub);line-height:1.72;margin:0}
   .foot-disclaimer strong{color:var(--ink);font-weight:700}
+  .fresh-line{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--sub);line-height:1.65}
+  .fresh-line strong{color:var(--ink-2);font-weight:700}
   .sources{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
   .sources summary{cursor:pointer;font-weight:600;color:var(--sub);font-size:12px}
   .sources ol{margin:7px 0 0;padding-left:17px;display:grid;gap:3px}
@@ -602,6 +647,27 @@
     *{transition:none !important;animation:none !important}
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사장님달력",
+  "alternateName": "소상공인 레이더",
+  "url": "https://hiokk2026-cloud.github.io/sbiz-radar/",
+  "description": "매일 3분, 놓치면 손해인 2027 소상공인 지원금 달력과 사장님 세무·4대보험 일정을 한눈에. 고용보험료 지원, 정책자금, 부가세·원천세·최저임금 10,700원, D-Day·폰 달력(.ics)·3초 자격 체크.",
+  "inLanguage": "ko-KR",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "웹 브라우저 (모바일·데스크톱 PWA)",
+  "browserRequirements": "JavaScript 필요",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
 <!-- GoatCounter visitor analytics -->
 <script data-goatcounter="https://hiokk.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
@@ -641,6 +707,7 @@
         </div>
         <h1 class="headline">오늘부터 바뀌는<br><span class="hl">2027</span> 지원금·세무·시급</h1>
         <p class="subtitle">매일 3분, 놓치면 손해인 지원금과 필수 일정을 추려 드려요</p>
+        <p class="head-fresh" id="headFresh">공고·일정 마지막 확인 2027.01.01 · 자동 6건 / 수동 2건</p>
       </header>
 
       <!-- Key-3 strip -->
@@ -692,17 +759,22 @@
     <!-- ══════════ CALENDAR ══════════ -->
     <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
       <header class="page-head">
-        <p class="page-kicker">JANUARY 2027</p>
-        <h1>1월 캘린더</h1>
-        <p class="desc">이 날짜만 달력에 적어 두세요. 1월 달력과 1~3월 주요 일정이 오늘 날짜(한국 시간) 기준으로 자동으로 바뀝니다.</p>
+        <p class="page-kicker" id="calKicker">JANUARY 2027</p>
+        <h1 id="calHeading">1월 캘린더</h1>
+        <p class="desc">이 날짜만 달력에 적어 두세요. ‹ › 버튼으로 달을 넘겨 1~3월 주요 일정을 확인하고, 오늘 날짜(한국 시간) 기준으로 자동으로 바뀝니다.</p>
         <span class="today-pill" id="calToday"><i aria-hidden="true"></i><span>오늘</span></span>
       </header>
 
       <div class="cal-chips" id="calChips" role="group" aria-label="캘린더 일정 분류"></div>
 
-      <div class="month" aria-label="2027년 1월 달력">
+      <div class="month" id="calMonthBox" aria-label="2027년 1월 달력">
         <div class="month-head">
-          <h2>2027년 1월</h2>
+          <div class="month-nav">
+            <button type="button" class="mnav" id="calPrev" aria-label="이전 달"><span aria-hidden="true">‹</span></button>
+            <h2 id="calMonthTitle" aria-live="polite">2027년 1월</h2>
+            <button type="button" class="mnav" id="calNext" aria-label="다음 달"><span aria-hidden="true">›</span></button>
+            <button type="button" class="mnav-jump is-current" id="calTodayBtn" aria-label="이번 달(오늘)로 돌아가기">오늘</button>
+          </div>
           <div class="legend" aria-hidden="true">
             <span><i class="dot start"></i>접수 시작·시행</span>
             <span><i class="dot due"></i>마감</span>
@@ -812,6 +884,7 @@
         사장님달력은 정부·공공기관과 무관한 개인 큐레이션입니다. 금액·일정·자격은 공고 원문과 심사 결과에 따라 달라질 수 있으며,
         대출(정책자금)은 갚아야 하는 돈입니다. 모든 공고·일정은 2027년 1월 1일 기준으로 기업마당·소상공인시장진흥공단·한국환경공단·국세청·국민건강보험공단(사회보험통합징수포털)·고용노동부·배민아카데미·미리캔버스 공식 페이지에서 확인했습니다.
       </p>
+      <p class="fresh-line" id="freshLine"><strong>공고·일정 마지막 확인: 2027.01.01</strong> · 변경·조기 마감은 매일 오전 8시 점검(자동 확인 불가 항목은 수동 확인 표시) · 공고 8건 중 자동 확인 6건 / 수동 확인 2건</p>
       <details class="sources">
         <summary>이번 호 출처 12곳 보기</summary>
         <ol>
@@ -982,6 +1055,9 @@
       regions: ['전국'],
       start: '2027-01-01',
       deadline: null,
+      lastChecked: '2027-01-01',
+      checkMode: 'auto',
+      statusNote: '예산 소진 시 조기 마감 가능',
       oneline: '자영업자 고용보험에 가입한 사장님이라면, <strong>매달 내는 보험료의 50~80%를 최대 5년</strong> 돌려받습니다.',
       facts: [
         { dt: '대상', html: '자영업자 고용보험에 가입한 소상공인(사업주). 상시근로자 5명 미만(광업·제조업·건설업·운수업은 10명 미만), 업종별 매출 기준 이하' },
@@ -1012,6 +1088,9 @@
       regions: ['전국'],
       start: '2027-01-04',
       deadline: null,
+      lastChecked: '2027-01-01',
+      checkMode: 'manual',
+      statusNote: '정책자금 누리집 점검 중(1.4. 오픈 예정) · 1.4. 10:00 접수 화면에서 최종 확인',
       oneline: '최근 매출이 <strong>15% 이상 줄어든</strong> 사장님이라면 — 1월 4일 오전 10시부터 <strong>최대 7,000만 원</strong>을 정책자금 기준금리로 빌릴 수 있습니다.',
       facts: [
         { dt: '대상', html: '기준기간 대비 비교기간(연도·반기·분기·월별) 매출액이 <b>15% 이상 감소</b>해 긴급지원이 필요한 소상공인' },
@@ -1042,6 +1121,9 @@
       regions: ['전국'],
       start: '2027-01-04',
       deadline: null,
+      lastChecked: '2027-01-01',
+      checkMode: 'auto',
+      statusNote: '세부사업별 자격·금리는 첨부 공고문 최종 확인 권장',
       oneline: '2027년 정책자금 <strong>4조 5,500억 원</strong>이 풀립니다. <strong>대리대출 1월 4일, 직접대출 1월 11일, 성장촉진자금 1월 26일</strong> 접수 시작이에요.',
       facts: [
         { dt: '대상', html: '소상공인기본법 제2조 및 시행령 제3조의 소상공인 (자금별 자격·금리 상이)' },
@@ -1072,6 +1154,9 @@
       regions: ['전국'],
       start: null,
       deadline: '2027-01-08',
+      lastChecked: '2027-01-01',
+      checkMode: 'manual',
+      statusNote: '소상공인24 서비스 점검(1.1~1.3, 1.4 재개) · 재개 후 원문 확인 필요',
       oneline: '홈플러스 기업회생절차 개시(2025.3.4.) 이후 폐업한 홈플러스 입점 소상공인이 대상입니다. 재창업 진단·교육·멘토링에 <strong>국비 최대 1,000만 원</strong>의 사업화자금(자부담 면제)을 더해 줍니다.',
       facts: [
         { dt: '대상', html: '홈플러스 기업회생절차 개시(2025.3.4.) 이후 폐업한 홈플러스 입점 소상공인' },
@@ -1101,6 +1186,9 @@
       regions: ['전국'],
       start: null,
       deadline: '2027-01-22',
+      lastChecked: '2027-01-01',
+      checkMode: 'auto',
+      statusNote: '세부 지원기준·제출서류는 첨부 공고문(ZIP)·접수화면 최종 확인 권장',
       oneline: '냉장설비·냉장냉동용 냉동기(10RT 이상)를 쓰는 중소·중견기업 사업장이 대상입니다. 자연냉매·저GWP 기기로 바꾸면 <strong>중소기업 70%</strong>(기기별 최대 10억 원·업체별 30억 원, 총 예산 200억 원)을 지원합니다.',
       facts: [
         { dt: '대상', html: '냉장설비·냉장냉동용 냉동기(10RT 이상)를 쓰는 중소·중견기업 사업장' },
@@ -1131,6 +1219,9 @@
       statusMode: 'period',
       start: '2027-01-01',
       deadline: '2027-01-25',
+      lastChecked: '2027-01-01',
+      checkMode: 'auto',
+      statusNote: '국세청 세무일정 HTML 기준 · 변경 공지 확인',
       oneline: '<strong>개인 일반(7~12월분)</strong>과 <strong>간이(1년분)</strong> 확정신고 대상입니다. 1월 25일(월)까지 신고·납부하고, <strong>월요일 마감 연장은 없습니다.</strong>',
       facts: [
         { dt: '대상', html: '개인 일반사업자(2026년 7~12월분) · 간이과세자(1년분)' },
@@ -1160,6 +1251,9 @@
       statusMode: 'effective',
       start: '2027-01-01',
       deadline: null,
+      lastChecked: '2027-01-01',
+      checkMode: 'auto',
+      statusNote: '고시 원문(PDF) 첨부 확인 권장',
       oneline: '오늘부터 전 업종에 <strong>최저임금 시급 10,700원</strong>이 적용됩니다. 주 40시간 기준 <strong>월 환산 2,236,300원</strong>(209시간)입니다.',
       facts: [
         { dt: '적용', html: '전 업종 동일 적용 <span class="date">2027.1.1.(금) 시행</span>' },
@@ -1189,6 +1283,9 @@
       statusMode: 'notice',
       start: null,
       deadline: null,
+      lastChecked: '2027-01-01',
+      checkMode: 'auto',
+      statusNote: '세부 사업별 일정은 첨부 통합공고문(HWPX·PDF) 최종 확인 권장',
       oneline: '2027년 소상공인 지원사업 <strong>25개, 1조 311억 원</strong>을 한 번에 공고했습니다. <strong>상생배달앱(1월 예정)</strong>과 <strong>건강돌봄비 10만 원(7월 예정)</strong> 일정을 미리 달력에 적어 두세요.',
       facts: [
         { dt: '규모', html: '<b>25개 사업 · 1조 311억 원</b>' },
@@ -1310,7 +1407,8 @@
     saved: document.getElementById('panel-saved')
   };
 
-  var state = { filter: 'all', calFilter: 'all', fit: loadFit(), saved: loadSaved(), tab: 'home', lastToday: null, open: {} };
+  var state = { filter: 'all', calFilter: 'all', calMonth: null, fit: loadFit(), saved: loadSaved(), tab: 'home', lastToday: null, open: {} };
+  var MONTH_EN = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
 
   /* ── DOM refs ── */
   var $ = function (id) { return document.getElementById(id); };
@@ -1330,6 +1428,11 @@
   var emptyFitResetEl = $('emptyFitReset');
   var calTodayEl = $('calToday');
   var calChipsEl = $('calChips');
+  var calMonthTitleEl = $('calMonthTitle');
+  var calMonthBoxEl = $('calMonthBox');
+  var calKickerEl = $('calKicker');
+  var calHeadingEl = $('calHeading');
+  var calTodayBtnEl = $('calTodayBtn');
   var monthGridEl = $('monthGrid');
   var timelineEl = $('timeline');
   var savedBadgeEl = $('savedBadge');
@@ -1521,6 +1624,21 @@
     }).join('');
   }
 
+  /* ── 출처 확인 메타 (마지막 확인일 · 자동/수동 확인) ── */
+  function verifyLabel(g) {
+    return g.checkMode === 'auto' ? '공개 페이지 확인 가능' : '수동 확인 필요';
+  }
+  function verifyHTML(g) {
+    var auto = g.checkMode === 'auto';
+    var h = '<div class="verify" data-checkmode="' + (auto ? 'auto' : 'manual') + '">';
+    h += '<span class="verify-pill ' + (auto ? 'auto' : 'manual') + '">' + verifyLabel(g) + '</span>';
+    h += '<span class="verify-date">마지막 확인 ' + String(g.lastChecked || '2027-01-01').replace(/-/g, '.') + '</span>';
+    h += '<a class="verify-src" href="' + g.primary.url + '" target="_blank" rel="noopener">공식 원문 →</a>';
+    if (g.statusNote) h += '<p class="verify-note">' + g.statusNote + '</p>';
+    h += '</div>';
+    return h;
+  }
+
   /* ── Render: grant cards (Home) ── */
   function cardHTML(g, today) {
     var st = grantStatus(g, today);
@@ -1553,6 +1671,7 @@
         return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.label + '</a>';
       }).join('') + '</div>';
     }
+    h += verifyHTML(g);
     h += '</div></div>';
     h += '<div class="card-actions">';
     h += '<a class="btn-primary" href="' + g.primary.url + '" target="_blank" rel="noopener">공고 보기 <span aria-hidden="true">→</span></a>';
@@ -1604,6 +1723,7 @@
     h += '<div class="meta-cell"><dt>대상</dt><dd>' + g.brief.target + '</dd></div>';
     h += '<div class="meta-cell"><dt>' + g.brief.deadlineLabel + '</dt><dd class="is-date">' + g.brief.deadline + '</dd></div>';
     h += '</dl>';
+    h += verifyHTML(g);
     h += '<div class="card-actions">';
     h += '<a class="btn-primary" href="' + g.primary.url + '" target="_blank" rel="noopener">공고 보기 <span aria-hidden="true">→</span></a>';
     h += '</div>';
@@ -1656,9 +1776,34 @@
     if (state.calFilter === 'all') return true;
     return (ev.cat || 'grant') === state.calFilter;
   }
+  function monthViewOf(today) {
+    var key = state.calMonth || today.slice(0, 7);
+    return { key: key, y: parseInt(key.slice(0, 4), 10), m: parseInt(key.slice(5, 7), 10) };
+  }
+  function stepMonth(delta) {
+    var today = kstToday();
+    var v = monthViewOf(today);
+    var y = v.y, m = v.m + delta;
+    while (m < 1) { m += 12; y -= 1; }
+    while (m > 12) { m -= 12; y += 1; }
+    state.calMonth = y + '-' + pad2(m);
+    renderCalendar(today);
+  }
   function renderCalendar(today) {
     var calSpan = calTodayEl.querySelector('span');
     if (calSpan) calSpan.textContent = '오늘 ' + dots(today) + ' (KST) 기준 · 자동 계산';
+
+    // 보고 있는 달 (기본: 한국 시간 현재 달)
+    var v = monthViewOf(today);
+    state.calMonth = v.key;
+    var vy = v.y, vm = v.m;
+    var curMonthKey = today.slice(0, 7);
+    if (calMonthTitleEl) calMonthTitleEl.textContent = vy + '년 ' + vm + '월';
+    if (calMonthBoxEl) calMonthBoxEl.setAttribute('aria-label', vy + '년 ' + vm + '월 달력');
+    if (calKickerEl) calKickerEl.textContent = MONTH_EN[vm - 1] + ' ' + vy;
+    if (calHeadingEl) calHeadingEl.textContent = vm + '월 캘린더';
+    if (calTodayBtnEl) calTodayBtnEl.classList.toggle('is-current', v.key === curMonthKey);
+    monthGridEl.setAttribute('data-month', v.key);
 
     // 분류 토글 (전체 · 지원금 · 세무·4대보험)
     calChipsEl.innerHTML = CAL_FILTERS.map(function (f) {
@@ -1672,16 +1817,17 @@
 
     var evByDate = {};
     shown.forEach(function (it) { (evByDate[it.ev.date] = evByDate[it.ev.date] || []).push(it.ev); });
-    var firstDow = new Date(Date.UTC(2027, 0, 1)).getUTCDay();
+    var firstDow = new Date(Date.UTC(vy, vm - 1, 1)).getUTCDay();
+    var daysInMonth = new Date(Date.UTC(vy, vm, 0)).getUTCDate();
     var wds = ['일', '월', '화', '수', '목', '금', '토'];
     var html = wds.map(function (w, i) {
       return '<span class="wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</span>';
     }).join('');
     for (var b = 0; b < firstDow; b++) html += '<span class="blank" aria-hidden="true"></span>';
-    for (var d = 1; d <= 31; d++) {
-      var date = '2027-01-' + (d < 10 ? '0' + d : d);
+    for (var d = 1; d <= daysInMonth; d++) {
+      var date = vy + '-' + pad2(vm) + '-' + pad2(d);
       var evs = evByDate[date] || [];
-      var dow = new Date(Date.UTC(2027, 0, d)).getUTCDay();
+      var dow = new Date(Date.UTC(vy, vm - 1, d)).getUTCDay();
       var hasStart = evs.some(function (e) { return e.kind === 'start' || e.kind === 'effective'; });
       var hasDue = evs.some(function (e) { return e.kind === 'deadline'; });
       var cls = ['day'];
@@ -1691,7 +1837,7 @@
       if (date < today) cls.push('past');
       if (date === today) cls.push('today');
       var dotHtml = (hasStart ? '<i class="dot start"></i>' : '') + (hasDue ? '<i class="dot due"></i>' : '');
-      var label = '1월 ' + d + '일 ' + wds[dow] + '요일' + (evs.length ? ' · ' + evs.map(function (e) { return e.title; }).join(', ') : '');
+      var label = vm + '월 ' + d + '일 ' + wds[dow] + '요일' + (evs.length ? ' · ' + evs.map(function (e) { return e.title; }).join(', ') : '');
       if (evs.length) {
         html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + date + '" aria-label="' + label + '"><span class="dnum">' + d + '</span><span class="dots">' + dotHtml + '</span></button>';
       } else {
@@ -2287,6 +2433,12 @@
     var chip = e.target.closest ? e.target.closest('.chip') : null;
     if (!chip) return;
     state.calFilter = chip.getAttribute('data-calfilter');
+    renderCalendar(kstToday());
+  });
+  $('calPrev').addEventListener('click', function () { stepMonth(-1); });
+  $('calNext').addEventListener('click', function () { stepMonth(1); });
+  calTodayBtnEl.addEventListener('click', function () {
+    state.calMonth = kstToday().slice(0, 7);
     renderCalendar(kstToday());
   });
 

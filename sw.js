@@ -1,6 +1,6 @@
 /* 사장님달력 — lightweight PWA shell service worker.
    Runs only on HTTPS or localhost. index.html itself works on file:// without this file. */
-var CACHE = 'radar-shell-v6';
+var CACHE = 'radar-shell-v7';
 var SHELL = [
   './',
   './index.html',
@@ -38,6 +38,8 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   // Let cross-origin requests (Google Fonts etc.) go straight to the network.
   if (url.origin !== self.location.origin) return;
+  // SEO files (robots.txt, sitemap.xml) are always network-only, never cached.
+  if (/\/(robots\.txt|sitemap\.xml)$/.test(url.pathname)) return;
 
   // Navigations: network first, fall back to the cached shell when offline.
   if (req.mode === 'navigate') {
