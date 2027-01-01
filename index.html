@@ -536,8 +536,8 @@
   .sources summary{cursor:pointer;font-weight:600;color:var(--sub);font-size:12px}
   .sources ol{margin:7px 0 0;padding-left:17px;display:grid;gap:3px}
   .sources a{color:var(--emerald-dark);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
-  .foot-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
-  .foot-links a{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none}
+  .foot-links{display:flex;flex-wrap:nowrap;gap:5px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .foot-links a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:11px;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap}
   .foot-links a:hover{border-color:var(--emerald-line);color:var(--emerald-dark)}
   .foot-sign{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
   .foot-sign a{color:var(--sub);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
@@ -1084,9 +1084,9 @@
       <p class="foot-strong">2027.01.01 기준 · 공식 원문 링크 확인 권장</p>
       <p class="foot-note">이 달력은 정부·공공기관과 무관한 개인 정리 자료입니다. 금액·기간·자격은 바뀔 수 있으니 신청 전 공식 원문을 꼭 확인하세요. <b>수동 확인 필요</b> 로 표시된 항목은 공고·법령이 아직 확정되지 않아 예정 일정으로 정리한 것이며, 대출(정책자금)은 갚아야 하는 돈입니다.</p>
       <nav class="foot-links" aria-label="다른 달력">
-        <a href="https://don-dal.github.io/work/">💼 직장인·청년달력</a>
-        <a href="https://don-dal.github.io/life/">🧾 생활·세금 달력</a>
-        <a href="https://don-dal.github.io/baby/">👶 신혼·육아달력</a>
+        <a href="https://don-dal.github.io/work/">💼 직장인·청년</a>
+        <a href="https://don-dal.github.io/life/">🧾 생활·세금</a>
+        <a href="https://don-dal.github.io/baby/">👶 신혼·육아</a>
       </nav>
       <p class="foot-sign"><a href="https://don-dal.github.io/">돈되는달력</a> · 사장님달력 · 2027.01.01 · 방문 통계는 개인을 식별하지 않는 GoatCounter만 사용합니다</p>
     </div>
