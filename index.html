@@ -29,9 +29,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="사장님달력">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=3">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -560,6 +560,8 @@
     box-shadow:0 -20px 50px rgba(25,31,40,.20);
   }
   .sheet-backdrop.open .sheet{transform:none}
+  .sheet.dragging{transition:none}
+  .sheet-handle,.sheet-head{touch-action:none}
   @media (min-width:520px){
     .sheet-backdrop{align-items:center}
     .sheet{max-width:430px;margin:0 16px;border-radius:24px}
@@ -573,6 +575,17 @@
   }
   .sheet-close svg{width:14px;height:14px}
   .sheet-lead{font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.62}
+  .sheet-quick{margin:0 0 12px}
+  .sheet-quick[hidden]{display:none}
+  .sheet-now{
+    width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--emerald);color:#fff;
+    font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.25;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 6px 16px rgba(5,150,105,.24),0 2px 4px rgba(17,24,39,.08);
+  }
+  .sheet-now:hover{background:var(--emerald-dark)}
+  .sheet-now:active{transform:translateY(1px)}
+  .sheet-quick-cap{margin:6px 2px 0;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5;text-align:center}
   .guide{background:var(--bg);border-radius:16px;padding:15px 16px 14px;margin-top:10px}
   .guide-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
   .guide-head h3{font-size:14.5px;font-weight:700;margin:0;letter-spacing:-.02em}
@@ -964,6 +977,11 @@
     </div>
     <p class="sheet-lead">주소창 없이 전체 화면으로 열리고, 한 번 열어 두면 오프라인에서도 이 화면이 떠요.</p>
 
+    <div class="sheet-quick" id="installQuick" hidden>
+      <button type="button" class="sheet-now" id="installNow">📲 바로 설치하기 (1초 완료)</button>
+      <p class="sheet-quick-cap">버튼이 안 보이면 아래 3단계로 추가해 주세요</p>
+    </div>
+
     <div class="guide">
       <div class="guide-head">
         <span class="os-chip">Android</span>
@@ -989,7 +1007,6 @@
     </div>
 
     <p class="sheet-note">※ 설치는 https 주소(또는 localhost)로 열었을 때 동작해요. 파일로 열어도 저장·필터·복사·캘린더는 그대로 작동합니다.</p>
-    <button type="button" class="btn-primary sheet-btn" id="installNow" hidden>지금 설치하기</button>
   </div>
 </div>
 
@@ -1463,6 +1480,8 @@
   var savedListEl = $('savedList');
   var savedCountEl = $('savedCount');
   var sheetBackdrop = $('sheetBackdrop');
+  var installSheetEl = $('installSheet');
+  var installQuickEl = $('installQuick');
   var copyBackdrop = $('copyBackdrop');
   var checkBackdrop = $('checkBackdrop');
   var shareBackdrop = $('shareBackdrop');
@@ -1966,6 +1985,13 @@
 
   /* ── Sheets ── */
   var sheetOpenEl = null;
+  var installHistoryPushed = false;
+  function isInstallSheet(el) { return el === sheetBackdrop; }
+  function releaseInstallHistory() {
+    if (!installHistoryPushed) return;
+    installHistoryPushed = false;
+    try { if (history.state && history.state.installSheetOpen) history.back(); } catch (e) {}
+  }
   function openSheet(el, focusEl) {
     if (sheetOpenEl) closeSheet(sheetOpenEl, true);
     el.hidden = false;
@@ -1973,14 +1999,29 @@
     void el.offsetWidth;
     el.classList.add('open');
     sheetOpenEl = el;
+    if (isInstallSheet(el) && !installHistoryPushed) {
+      // Android 뒤로가기(popstate)로 페이지를 떠나지 않고 이 시트만 닫히게 한다.
+      try { history.pushState({ installSheetOpen: true }, ''); installHistoryPushed = true; } catch (e) {}
+    }
     if (focusEl && focusEl.focus) { try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); } }
   }
-  function closeSheet(el, instant) {
-    el.classList.remove('open');
+  function closeSheet(el, instant, fromPop) {
     if (sheetOpenEl === el) sheetOpenEl = null;
+    if (isInstallSheet(el)) {
+      resetInstallDrag();
+      if (fromPop === true) installHistoryPushed = false;
+      else releaseInstallHistory();
+    }
+    el.classList.remove('open');
     if (instant) { el.hidden = true; return; }
     setTimeout(function () { if (!el.classList.contains('open')) el.hidden = true; }, 220);
   }
+  window.addEventListener('popstate', function () {
+    // 뒤로가기로 설치 시트만 닫는다 (다른 시트·페이지 이동에는 관여하지 않음)
+    if (!sheetBackdrop.classList.contains('open')) { installHistoryPushed = false; return; }
+    if (history.state && history.state.installSheetOpen) return;
+    closeSheet(sheetBackdrop, false, true);
+  });
 
   /* ── Tabs ── */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
@@ -2555,20 +2596,75 @@
     try { copyArea.setSelectionRange(0, copyArea.value.length); } catch (e) {}
   });
   installNowBtn.addEventListener('click', function () {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function () { deferredPrompt = null; installNowBtn.hidden = true; });
+    if (!deferredPrompt) { installQuickEl.hidden = true; return; }
+    var p = deferredPrompt;
+    deferredPrompt = null;
+    installQuickEl.hidden = true;
+    try { p.prompt(); } catch (e) {}
+    if (p.userChoice && p.userChoice.then) { p.userChoice.then(function () {}, function () {}); }
   });
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    installNowBtn.hidden = false;
+    installQuickEl.hidden = false;
   });
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
-    installNowBtn.hidden = true;
+    installQuickEl.hidden = true;
     showToast('홈 화면에 추가했어요');
   });
+
+  /* ── 설치 시트: 손잡이·헤더를 아래로 스와이프해서 닫기 ── */
+  var installDrag = null;
+  var INSTALL_DRAG_CLOSE_PX = 75;
+  function resetInstallDrag() {
+    installDrag = null;
+    installSheetEl.classList.remove('dragging');
+    installSheetEl.style.transform = '';
+  }
+  function touchById(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].identifier === id) return list[i]; }
+    return null;
+  }
+  installSheetEl.addEventListener('touchstart', function (e) {
+    if (sheetBackdrop.hidden || !sheetBackdrop.classList.contains('open')) return;
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var tgt = e.target;
+    var inGrab = tgt && tgt.closest && tgt.closest('.sheet-handle, .sheet-head');
+    if (!inGrab || installSheetEl.scrollTop > 0) return;
+    installDrag = { id: t.identifier, startY: t.clientY, lastY: t.clientY, startT: Date.now(), dragging: false };
+  }, { passive: true });
+  installSheetEl.addEventListener('touchmove', function (e) {
+    if (!installDrag) return;
+    var t = touchById(e.touches, installDrag.id);
+    if (!t) return;
+    var dy = t.clientY - installDrag.startY;
+    if (dy <= 0) { if (installDrag.dragging) resetInstallDrag(); return; }
+    if (!installDrag.dragging) {
+      if (dy < 6) return;
+      installDrag.dragging = true;
+      installSheetEl.classList.add('dragging');
+    }
+    if (e.cancelable) e.preventDefault();
+    installDrag.lastY = t.clientY;
+    installSheetEl.style.transform = 'translateY(' + dy + 'px)';
+  }, { passive: false });
+  installSheetEl.addEventListener('touchend', function (e) {
+    if (!installDrag) return;
+    var d = installDrag;
+    var t = touchById(e.changedTouches || [], d.id);
+    var endY = t ? t.clientY : d.lastY;
+    var dy = endY - d.startY;
+    var elapsed = Math.max(1, Date.now() - d.startT);
+    var velocity = dy / elapsed;
+    var wasDragging = d.dragging;
+    resetInstallDrag();
+    if (!wasDragging) return;
+    var quickFlick = dy >= 28 && velocity >= 0.45;
+    if (dy > INSTALL_DRAG_CLOSE_PX || quickFlick) closeSheet(sheetBackdrop);
+  });
+  installSheetEl.addEventListener('touchcancel', function () { resetInstallDrag(); });
 
   // refresh statuses if the KST date changes while the app stays open
   document.addEventListener('visibilitychange', function () {

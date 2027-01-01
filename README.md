@@ -13,7 +13,7 @@
 | `index.html` | 앱 본체 (단일 HTML) |
 | `manifest.json` | PWA 매니페스트 |
 | `sw.js` | 오프라인 캐시 서비스 워커 |
-| `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | 앱 아이콘 |
+| `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | 앱 아이콘 (에메랄드 `#059669` + 배민 주아체 90% `사` 달력 — 가족 5종 통일) |
 
 ## GitHub Pages
 
