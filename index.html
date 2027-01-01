@@ -1032,16 +1032,11 @@
           <p class="tool-note">무료 플랜 OK · 실제 신고·공제는 세무사와 홈택스 원문에서 꼭 확인하세요 · 매출·사업자 정보는 필요한 부분만 넣으세요</p>
         </article>
 
-        <div class="combo">
-          <b>무료로 쓰는 조합:</b> ① 문구·리뷰 답글·원가 계산은 배민 AI 플레이북 → ② 그 문구를 메뉴판·전단으로 마감할 때는 미리캔버스 무료 템플릿.
-          <span class="flow">※ 무료 범위는 바뀔 수 있으니 결제 전 각 공식 페이지에서 다시 확인하세요.</span>
-        </div>
-
         <section class="partner" aria-labelledby="partner-title">
-          <span class="plabel">제휴·자사 서비스 예시</span>
+          <span class="plabel">제휴 서비스</span>
           <p class="partner-copy" id="partner-title">매장 홍보 숏폼·상세페이지가 필요하신가요?</p>
           <a class="pbtn" href="https://kmong.com/gig/1023657" target="_blank" rel="noopener">크몽 브랜드숏폼 보기 <span aria-hidden="true">→</span></a>
-          <p class="partner-sub">이 사장님달력을 만드는 ‘브랜드숏폼’이 운영하는 매장 홍보 숏폼·상세페이지 제작 서비스입니다. 광고가 아니라, 필요할 때만 조용히 여는 링크예요.</p>
+          <p class="partner-sub">사장님달력을 운영하는 ‘브랜드숏폼’의 매장 홍보 숏폼·상세페이지 제작 서비스입니다.</p>
         </section>
       </div>
     </section>
@@ -2318,6 +2313,8 @@
       b.tabIndex = on ? 0 : -1;
     });
     Object.keys(PANELS).forEach(function (k) { PANELS[k].hidden = (k !== tab); });
+    var siteFoot = document.querySelector('.site-footer');
+    if (siteFoot) siteFoot.hidden = (tab === 'ai');
     if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
   }
   function goTab(tab) {
