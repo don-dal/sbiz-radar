@@ -476,6 +476,28 @@
   }
   .pbtn:hover{background:var(--emerald-soft)}
   .partner-sub{margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:500;line-height:1.65}
+  .badge.prompt{background:var(--emerald);color:#fff;border:0}
+  .card-line{font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.55;margin:0;letter-spacing:-.02em}
+  .tool-desc{font-size:13px;color:var(--ink-2);line-height:1.68;letter-spacing:-.015em;margin:9px 0 0}
+  .card-actions .btn-primary.is-copied{background:var(--emerald-deep)}
+  details.more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:10px}
+  details.more > summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;font-weight:700;color:var(--emerald-dark);letter-spacing:-.02em;min-height:32px;
+  }
+  details.more > summary::-webkit-details-marker{display:none}
+  details.more > summary::after{
+    content:"";width:7px;height:7px;flex:0 0 7px;
+    border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;
+    transform:rotate(45deg);margin-right:3px;transition:transform .15s ease;
+  }
+  details.more[open] > summary::after{transform:rotate(-135deg)}
+  .prompt-box{
+    margin:8px 0 0;background:var(--fill);border-radius:12px;padding:11px 12px;
+    font-size:12px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap;
+    letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .tool-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;letter-spacing:-.01em}
 
   /* ── Saved tab ─────────────────────────────── */
   .saved-toolbar{
@@ -793,7 +815,7 @@
       <section class="summary" aria-labelledby="summaryTitle">
         <div class="summary-head">
           <h2 class="summary-title" id="summaryTitle">이번 주 핵심 3건</h2>
-          <span class="summary-count" id="summaryCount">공고·일정 8건 · 꿀팁·툴 2개</span>
+          <span class="summary-count" id="summaryCount">공고·일정 8건 · 꿀팁·툴 6개</span>
         </div>
         <ol class="summary-list" id="summaryList"></ol>
       </section>
@@ -865,15 +887,45 @@
       <div class="timeline" id="timeline" aria-label="주요 일정 타임라인"></div>
     </section>
 
-    <!-- ══════════ AI TOOLS ══════════ -->
+    <!-- ══════════ TIPS & TOOLS ══════════ -->
     <section class="panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
       <header class="page-head">
-        <p class="page-kicker">AI TOOLS</p>
+        <p class="page-kicker">TIPS &amp; TOOLS</p>
         <h1>사장님 꿀팁·툴</h1>
-        <p class="desc">매장에서 바로 쓰는 AI 툴 두 개만 골랐어요. 무료 범위·요금은 2026.12.31 공식 페이지 기준입니다.</p>
+        <p class="desc">공식 포털 2곳 + 매장 AI 도구 2개 + 복붙 AI 프롬프트 2개, 여섯 개만 골랐어요. 무료 범위·요금은 2027.01.01 공식 페이지 기준이며, AI 답변은 참고용이니 금액·세액·자격은 공식 원문에서 확인하세요.</p>
       </header>
 
       <div class="ai-wrap">
+        <article class="card tool-card" data-tool="portal-sbiz24" data-tool-type="portal" aria-labelledby="t3-title">
+          <div class="card-top">
+            <span class="badge emerald">무료</span>
+            <span class="badge type">공식 포털</span>
+          </div>
+          <h3 class="card-title" id="t3-title">소상공인24 — 소상공인 지원사업 통합 포털</h3>
+          <p class="org">소상공인시장진흥공단</p>
+          <p class="card-line">소진공·지방정부·유관기관의 지원사업 공고를 한 곳에서 — 조회하고 온라인 신청까지</p>
+          <p class="tool-desc">2027년 소상공인 정책자금(대리대출 1.4·직접대출 1.11 접수 시작)과 고용보험료 지원 같은 공고를 찾아 신청하고, 정책자금 대출상품 조회·증명서 발급도 여기서 처리해요.</p>
+          <div class="card-actions">
+            <a class="btn-primary" href="https://www.sbiz24.kr/" target="_blank" rel="noopener">소상공인24 열기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="tool-note">무료 · 공동인증서·간편인증 로그인 후 신청 · 통합콜센터 1533-0100<br>※ 2027.1.1~1.3은 신규 접수 준비로 서비스 점검 안내(sbiz.or.kr 공지) · 1.4(월)부터 정상 이용</p>
+        </article>
+
+        <article class="card tool-card" data-tool="portal-hometax" data-tool-type="portal" aria-labelledby="t4-title">
+          <div class="card-top">
+            <span class="badge emerald">무료</span>
+            <span class="badge type">공식 포털</span>
+          </div>
+          <h3 class="card-title" id="t4-title">국세청 홈택스 — 부가세 신고·세금계산서</h3>
+          <p class="org">국세청</p>
+          <p class="card-line">부가가치세 확정신고부터 원천세·전자세금계산서·현금영수증까지 한 곳에서</p>
+          <p class="tool-desc">2026년 2기 부가가치세 확정신고(2027.1.1~1.25)를 하고, 1.11 마감인 원천세와 면세사업자 사업장현황신고(1.1~2.10)까지 일정에 맞춰 처리해요. 모바일은 손택스 앱을 쓰면 돼요.</p>
+          <div class="card-actions">
+            <a class="btn-primary" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스 열기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="tool-note">무료 · 공동·금융인증서 또는 간편인증 로그인 필요 · 상담 국번없이 126(평일 9~18시) · 납부 23:30 마감</p>
+        </article>
+
         <article class="card" aria-labelledby="t1-title">
           <div class="card-top">
             <span class="badge emerald">무료</span>
@@ -911,6 +963,73 @@
           <div class="sub-links">
             <a href="https://www.miricanvas.com/ko/pricing" target="_blank" rel="noopener">요금제 확인</a>
           </div>
+        </article>
+
+        <article class="card tool-card" data-tool="prompt-review" data-tool-type="prompt" aria-labelledby="t5-title">
+          <div class="card-top">
+            <span class="badge prompt">AI 프롬프트</span>
+            <span class="badge type">리뷰·마케팅</span>
+          </div>
+          <h3 class="card-title" id="t5-title">리뷰 답글 초안 AI 프롬프트</h3>
+          <p class="card-line">배민·네이버 플레이스 별점·리뷰를 붙여넣으면 정중하고 재방문 부르는 사장님 답글 2버전</p>
+          <p class="tool-desc">감사·친근형과 사과·개선형 두 가지로 써 주고, 리뷰에 없는 사실은 지어내지 말라고 규칙을 넣어 뒀어요. 복사해서 ChatGPT·Gemini·Claude에 붙여넣고 리뷰만 바꿔 넣으면 돼요.</p>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" data-copy-prompt="prompt-review">프롬프트 복사</button>
+          </div>
+          <details class="more">
+            <summary>프롬프트 전문 보기</summary>
+            <p class="prompt-box" id="prompt-review">너는 대한민국 동네 매장 사장님을 돕는 리뷰 답글 코치야. 아래 고객 리뷰(별점·코멘트)를 보고, 사장님이 그대로 붙여넣을 수 있는 정중한 답글 2가지를 써 줘.
+
+[우리 가게 정보]
+- 업종: (예: 김밥·분식)
+- 가게 호칭: (예: 역삼점 사장)
+- 답글 말투: (예: 친근하게 / 차분하게)
+
+[고객 리뷰]
+여기에 배민·네이버 플레이스 리뷰의 별점과 코멘트를 붙여넣기
+
+[작성 규칙]
+1) 버전 A — 감사·친근형: 칭찬에는 감사 인사 + 재방문을 부르는 한마디
+2) 버전 B — 사과·개선형: 불편에는 사과 + 구체적으로 어떻게 바꿀지 1가지 약속
+3) 고객 탓이나 변명은 하지 말고, 3~4문장 존댓말로
+4) 리뷰에 없는 사실(메뉴·가격·환불 등)은 지어내지 말고, 확인이 필요하면 [확인 필요]로 표시
+5) 가게 이름·개인 이름·전화번호는 내가 준 정보만 사용
+6) 두 버전의 제목과 본문을 나란히 정리해서 보여 줘</p>
+          </details>
+          <p class="tool-note">무료 플랜 OK · ChatGPT·Gemini·Claude 모두 사용 가능 · 리뷰에 적힌 개인정보는 지우고 넣으세요</p>
+        </article>
+
+        <article class="card tool-card" data-tool="prompt-vat" data-tool-type="prompt" aria-labelledby="t6-title">
+          <div class="card-top">
+            <span class="badge prompt">AI 프롬프트</span>
+            <span class="badge type">세무·비용</span>
+          </div>
+          <h3 class="card-title" id="t6-title">1월 부가세·매장 비용 체크 AI 프롬프트</h3>
+          <p class="card-line">간이·일반과세자, 업종, 매입 증빙만 넣으면 놓치기 쉬운 공제·준비 서류 체크리스트</p>
+          <p class="tool-desc">체크리스트 표와 [지금 챙기기] 표시로 빠진 증빙을 짚어 주고, 확실하지 않은 세율·한도는 “세무사/홈택스 원문 확인 필수”라고 표시하게 해 뒀어요.</p>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" data-copy-prompt="prompt-vat">프롬프트 복사</button>
+          </div>
+          <details class="more">
+            <summary>프롬프트 전문 보기</summary>
+            <p class="prompt-box" id="prompt-vat">너는 대한민국 소상공인의 1월 부가가치세 신고와 매장 비용 정리를 돕는 세무 보조야. 아래 내 가게 정보를 보고, 놓치기 쉬운 공제 항목과 준비 서류를 체크리스트로 정리해 줘.
+
+[내 가게 정보]
+- 사업자 유형: (예: 간이과세자 / 일반과세자)
+- 업종·주요 매출: (예: 음식점·카페 / 배달·홀)
+- 과세 기간 매출 규모: (예: 월 1,500만원)
+- 매입·비용 증빙 현황: (예: 세금계산서 있음, 카드매출전표 있음, 현금영수증 일부, 간이영수증 없음)
+- 직원·알바 사용 여부: (예: 주말 알바 1명)
+
+[정리 형식]
+1) 체크리스트 표: 항목 / 공제·경비 인정 여부 / 필요 서류 / 지금 준비 상태(있음·없음·모름) / 챙기면 좋은 팁
+2) 내가 적은 증빙 중 빠진 서류와 지금부터라도 모아야 할 것은 [지금 챙기기]로 표시
+3) 카드·현금영수증·세금계산서처럼 매입세액 공제에 영향을 주는 항목은 따로 묶어서 설명
+4) 신고 기한을 알려 줘 — 부가가치세 확정신고 1.1~1.25, 원천세 1.11(반기납 포함), 면세사업자 사업장현황신고 1.1~2.10
+5) 세율·공제 한도·가산세처럼 확실하지 않은 세법 수치는 추측하지 말고 "세무사/홈택스 원문 확인 필수"라고 표시
+6) 마지막에 세무사에게 물어볼 질문 3개를 적어 줘</p>
+          </details>
+          <p class="tool-note">무료 플랜 OK · 실제 신고·공제는 세무사와 홈택스 원문에서 꼭 확인하세요 · 매출·사업자 정보는 필요한 부분만 넣으세요</p>
         </article>
 
         <div class="combo">
@@ -1803,7 +1922,7 @@
 
   /* ── Render: key-3 strip ── */
   function renderSummary(today) {
-    if (summaryCountEl) summaryCountEl.textContent = '공고 ' + GRANTS.length + '건 · 일정 ' + TIMELINE.length + '건 · 꿀팁·툴 2개';
+    if (summaryCountEl) summaryCountEl.textContent = '공고 ' + GRANTS.length + '건 · 일정 ' + TIMELINE.length + '건 · 꿀팁·툴 6개';
     var ups = TIMELINE.filter(function (e) { return e.date >= today; }).slice(0, 3);
     if (!ups.length) {
       summaryListEl.innerHTML = '<li class="summary-none">새 공고가 나오면 다음 호에서 정리해 드려요. 아래 지원금 카드와 공식 공고 링크는 그대로 확인할 수 있어요.</li>';
@@ -2125,14 +2244,15 @@
     document.body.removeChild(ta);
     return ok;
   }
-  function copyText(text, okMsg) {
+  function copyText(text, okMsg, onOk) {
+    function done() { showToast(okMsg); if (onOk) onOk(); }
     function fallback() {
-      if (legacyCopy(text)) { showToast(okMsg); return; }
+      if (legacyCopy(text)) { done(); return; }
       copyArea.value = text;
       openSheet(copyBackdrop, copyArea);
     }
     if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+      navigator.clipboard.writeText(text).then(done, fallback);
     } else {
       fallback();
     }
@@ -2686,6 +2806,19 @@
     if (copyBtn) {
       var g = getGrant(copyBtn.getAttribute('data-copy'));
       if (g) copyText(grantCopyText(g, kstToday()), '요약을 복사했어요 · 카톡·스레드에 붙여넣기');
+      return;
+    }
+    var promptBtn = e.target.closest ? e.target.closest('[data-copy-prompt]') : null;
+    if (promptBtn) {
+      var pBox = $(promptBtn.getAttribute('data-copy-prompt'));
+      if (pBox) {
+        copyText(pBox.textContent.trim(), '복사했어요! 쓰는 AI에 붙여넣으면 돼요', function () {
+          var label = promptBtn.textContent;
+          promptBtn.textContent = '복사했어요 ✓';
+          promptBtn.classList.add('is-copied');
+          setTimeout(function () { promptBtn.textContent = label; promptBtn.classList.remove('is-copied'); }, 1800);
+        });
+      }
       return;
     }
     var ckOpt = e.target.closest ? e.target.closest('[data-ck-q]') : null;
