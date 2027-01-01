@@ -2038,11 +2038,8 @@
     if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
   }
   function goTab(tab) {
-    if (('#' + tab) === window.location.hash) {
-      setTab(tab);
-    } else {
-      window.location.hash = tab;
-    }
+    try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    setTab(tab);
   }
   function tabFromHash() {
     var h = (window.location.hash || '').replace(/^#/, '');
