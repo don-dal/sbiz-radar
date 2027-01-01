@@ -1,6 +1,6 @@
 /* 사장님달력 — lightweight PWA shell service worker.
    Runs only on HTTPS or localhost. index.html itself works on file:// without this file. */
-var CACHE = 'radar-shell-v20';
+var CACHE = 'radar-shell-v21';
 var SHELL = [
   './',
   './index.html',
@@ -44,15 +44,18 @@ self.addEventListener('fetch', function (event) {
   if (/\/(robots\.txt|sitemap\.xml)$/.test(url.pathname)) return;
 
   // Navigations: network first, fall back to the cached shell when offline.
+  // 하위 페이지(vat/ 등)는 앱 첫 화면 캐시를 덮어쓰지 않도록 각자 주소로 저장한다.
   if (req.mode === 'navigate') {
+    var isHome = /\/sbiz-radar\/(index\.html)?$/.test(url.pathname);
+    var key = isHome ? './index.html' : url.origin + url.pathname;
     event.respondWith(
       fetch(req).then(function (res) {
         var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
+        if (res.ok) caches.open(CACHE).then(function (cache) { cache.put(key, copy); });
         return res;
       }).catch(function () {
-        return caches.match('./index.html').then(function (hit) {
-          return hit || caches.match('./');
+        return caches.match(key).then(function (hit) {
+          return hit || caches.match('./index.html');
         });
       })
     );
