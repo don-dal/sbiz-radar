@@ -112,7 +112,10 @@
   /* ── Home header (editorial, on canvas) ────── */
   .home-head{padding:18px 2px 0}
   .head-top{display:flex;align-items:center;gap:8px}
-  .logo{width:26px;height:26px;flex:0 0 26px;display:block;border-radius:8px}
+  .logo{
+    width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;
+    background:var(--emerald);font-size:15px;line-height:1;
+  }
   .wordmark{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
   .brand{display:flex;flex-direction:column;gap:1px;min-width:0}
   .wordmark-alias{font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--muted);white-space:nowrap}
@@ -123,20 +126,14 @@
   }
   .head-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;min-height:26px}
   .dateline{font-size:12px;color:var(--muted);margin:0;font-weight:500;line-height:1.3;white-space:nowrap}
-  .install-banner{display:flex;align-items:center;gap:2px;min-width:0}
   .install-pill{
-    display:inline-flex;align-items:center;gap:4px;
-    background:var(--paper);border:1px solid var(--line);border-radius:999px;
-    padding:4px 9px 4px 7px;margin:0;cursor:pointer;
-    font-size:11px;font-weight:600;color:var(--sub);letter-spacing:-.01em;line-height:1.3;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:999px;
+    background:var(--emerald-soft);border:1px solid var(--emerald-line);color:var(--emerald-dark);
+    font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
   }
-  .install-pill svg{width:12px;height:12px;flex:0 0 12px;color:var(--muted)}
-  .install-pill:hover{border-color:#D8DDE3;color:var(--ink-2)}
-  .banner-x{
-    flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;
-    background:none;border:0;color:#B0B8C1;cursor:pointer;padding:0;border-radius:8px;
-  }
-  .banner-x svg{width:11px;height:11px}
+  .install-pill .em{font-size:12.5px;line-height:1}
+  .install-pill:hover,.install-pill:focus-visible{background:#fff;border-color:var(--emerald)}
   .headline{
     font-size:26px;line-height:1.28;font-weight:800;letter-spacing:-.045em;
     margin:10px 0 8px;color:var(--ink);
@@ -576,30 +573,89 @@
   }
   .sheet-close svg{width:14px;height:14px}
   .sheet-lead{font-size:13px;color:var(--sub);margin:0 0 14px;line-height:1.62}
-  .sheet-quick{margin:0 0 12px}
-  .sheet-quick[hidden]{display:none}
-  .sheet-now{
+  /* ── 홈 화면에 추가 안내 시트 ──────────────── */
+  .ig-backdrop{
+    position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(17,24,39,.5);opacity:0;transition:opacity .18s ease;
+  }
+  .ig-backdrop[hidden]{display:none !important}
+  .ig-backdrop.open{opacity:1}
+  .ig-sheet{
+    width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));
+    transform:translateY(26px);transition:transform .2s ease;box-shadow:0 -14px 44px rgba(17,24,39,.22);
+    overscroll-behavior:contain;
+  }
+  .ig-backdrop.open .ig-sheet{transform:none}
+  .ig-sheet.dragging{transition:none}
+  .ig-handle,.ig-head{touch-action:none}
+  @media (min-width:520px){
+    .ig-backdrop{align-items:center}
+    .ig-sheet{max-width:440px;margin:0 16px;border-radius:24px;padding:10px 18px 18px}
+  }
+  .ig-handle{width:38px;height:4px;border-radius:999px;background:#DDE1E6;margin:0 auto 9px}
+  .ig-head{display:flex;align-items:center;gap:10px}
+  .ig-head h2{flex:1;margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+  .ig-close{
+    flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:var(--sub);display:grid;place-items:center;padding:0;cursor:pointer;
+  }
+  .ig-close svg{width:13px;height:13px}
+  .ig-close:hover{border-color:var(--emerald-line);color:var(--emerald-dark)}
+  .ig-lead{margin:3px 0 8px;font-size:12.5px;color:var(--sub);line-height:1.55;font-weight:500}
+  .ig-os{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fill);border-radius:12px;padding:4px;margin:0 0 9px}
+  .ig-os-tab{
+    height:34px;border:0;border-radius:9px;background:transparent;color:var(--sub);
+    font-size:12px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;
+  }
+  .ig-os-tab[aria-selected="true"]{background:#fff;color:var(--emerald-dark);font-weight:800;box-shadow:0 1px 3px rgba(17,24,39,.14)}
+  .ig-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ig-step{background:var(--emerald-tint);border:1px solid var(--emerald-line);border-radius:14px;padding:7px 8px 8px}
+  .ig-ill{max-width:318px;margin:0 auto;border-radius:10px;overflow:hidden}
+  .ig-ill svg{display:block;width:100%;height:auto}
+  .ig-cap{display:flex;align-items:center;gap:7px;margin-top:6px;padding:0 3px}
+  .ig-num{
+    flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--emerald);color:#fff;
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .ig-cap p{margin:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45;letter-spacing:-.02em}
+  .ig-cap b{color:var(--ink);font-weight:800}
+  .ig-inapp{
+    display:flex;gap:7px;align-items:flex-start;margin:10px 0 0;
+    background:#FFF7E6;border:1px solid #F5D9A8;border-radius:12px;padding:9px 11px;
+    font-size:11.5px;color:#B45309;line-height:1.55;letter-spacing:-.015em;font-weight:600;
+  }
+  .ig-inapp svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+  .ig-note{margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.6}
+  .ig-quick{margin:2px 0 10px}
+  .ig-now{
     width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--emerald);color:#fff;
     font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.25;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
-    box-shadow:0 6px 16px rgba(5,150,105,.24),0 2px 4px rgba(17,24,39,.08);
+    box-shadow:0 6px 16px rgba(17,24,39,.16),0 2px 4px rgba(17,24,39,.08);
   }
-  .sheet-now:hover{background:var(--emerald-dark)}
-  .sheet-now:active{transform:translateY(1px)}
-  .sheet-quick-cap{margin:6px 2px 0;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5;text-align:center}
-  .guide{background:var(--bg);border-radius:16px;padding:15px 16px 14px;margin-top:10px}
-  .guide-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-  .guide-head h3{font-size:14.5px;font-weight:700;margin:0;letter-spacing:-.02em}
-  .os-chip{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--emerald-soft);color:var(--emerald-dark)}
-  .os-chip.apple{background:var(--fill);color:var(--sub)}
-  .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .steps li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
-  .steps b{color:var(--ink);font-weight:700}
-  .step-n{
-    flex:0 0 21px;width:21px;height:21px;border-radius:50%;background:var(--paper);color:var(--emerald-dark);
-    border:1px solid var(--line);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px;
-  }
-  .sheet-note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:12px 2px 0}
+  .ig-now:hover{background:var(--emerald-dark)}
+  .ig-now:active{transform:translateY(1px)}
+  .ig-quick-cap{margin:6px 2px 0;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5;text-align:center}
+
+  /* 인라인 SVG 안내 그림 */
+  .ig-svg text{font-family:var(--sans)}
+  .sv-frame{fill:#fff;stroke:#E1E5EB;stroke-width:1.3}
+  .sv-dim{fill:#F1F3F6;stroke:#E1E5EB;stroke-width:1.3}
+  .sv-bar{fill:#F1F3F6}
+  .sv-line{fill:#E3E7EC}
+  .sv-txt{fill:#7B8794;font-weight:600}
+  .sv-mute{fill:#8B95A1;font-weight:500}
+  .sv-dark{fill:#191F28;font-weight:800}
+  .sv-acc{fill:var(--emerald)}
+  .sv-acc-soft{fill:var(--emerald-soft)}
+  .sv-acc-txt{fill:var(--emerald-dark);font-weight:800}
+  .sv-ring{fill:var(--emerald-soft);fill-opacity:.78;stroke:var(--emerald);stroke-width:2.2}
+  .sv-ring-open{fill:none;stroke:var(--emerald);stroke-width:2.2}
+  .sv-ripple{fill:none;stroke:var(--emerald);stroke-opacity:.24;stroke-width:1.6}
+  .sv-ic{fill:none;stroke:#8B95A1;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sv-acc-stroke{fill:none;stroke:var(--emerald-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .sheet-btn{width:100%;margin-top:14px}
   .copy-area{
     width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:12.5px;
@@ -717,12 +773,7 @@
     <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
       <header class="home-head">
         <div class="head-top">
-          <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="사장님달력 로고">
-            <rect width="40" height="40" rx="10" fill="#059669"/>
-            <circle cx="20" cy="20" r="9.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.7"/>
-            <path d="M20 20 L26.8 13.2" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
-            <circle cx="20" cy="20" r="2.2" fill="#fff"/>
-          </svg>
+          <span class="logo" aria-hidden="true">🏪</span>
           <span class="brand">
             <span class="wordmark">사장님달력</span>
             <span class="wordmark-alias">소상공인 레이더</span>
@@ -731,15 +782,7 @@
         </div>
         <div class="head-meta">
           <p class="dateline">2027년 1월 1일 금요일</p>
-          <div class="install-banner" id="installBanner" role="region" aria-label="홈 화면 추가 안내">
-            <button type="button" class="install-pill" id="installBannerOpen">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
-              <span>홈 화면에 추가</span>
-            </button>
-            <button type="button" class="banner-x" id="installBannerClose" aria-label="홈 화면 추가 안내 닫기">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-          </div>
+          <button type="button" class="install-pill" id="installOpen" aria-haspopup="dialog" aria-controls="sheetBackdrop"><span class="em" aria-hidden="true">📲</span>홈 화면에 추가</button>
         </div>
         <h1 class="headline">오늘부터 바뀌는<br><span class="hl">2027</span> 지원금·세무·시급</h1>
         <p class="subtitle">매일 3분, 놓치면 손해인 지원금과 필수 일정을 추려 드려요</p>
@@ -967,47 +1010,168 @@
 </div>
 
 <!-- ══════════ Install guide sheet ══════════ -->
-<div class="sheet-backdrop" id="sheetBackdrop" hidden>
-  <div class="sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-head">
+<div class="ig-backdrop" id="sheetBackdrop" hidden>
+  <div class="ig-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="ig-handle" aria-hidden="true"></div>
+    <div class="ig-head">
       <h2 id="sheetTitle">홈 화면에 추가하고 앱처럼 쓰기</h2>
-      <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <button type="button" class="ig-close" id="sheetClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <p class="sheet-lead">주소창 없이 전체 화면으로 열리고, 한 번 열어 두면 오프라인에서도 이 화면이 떠요.</p>
+    <p class="ig-lead">주소창 없이 전체 화면으로 열려요. 아래 3단계만 누르면 홈 화면에 아이콘이 생겨요.</p>
 
-    <div class="sheet-quick" id="installQuick" hidden>
-      <button type="button" class="sheet-now" id="installNow">📲 바로 설치하기 (1초 완료)</button>
-      <p class="sheet-quick-cap">버튼이 안 보이면 아래 3단계로 추가해 주세요</p>
+    <div class="ig-quick" id="installQuick" hidden>
+      <button type="button" class="ig-now" id="installNow">📲 바로 설치하기 (1초 완료)</button>
+      <p class="ig-quick-cap">버튼이 안 보이면 아래 3단계로 추가해 주세요</p>
     </div>
 
-    <div class="guide">
-      <div class="guide-head">
-        <span class="os-chip">Android</span>
-        <h3>Chrome 브라우저에서</h3>
-      </div>
-      <ol class="steps">
-        <li><span class="step-n" aria-hidden="true">1</span><div>오른쪽 위 <b>⋮ (점 3개 메뉴)</b>를 누르세요.</div></li>
-        <li><span class="step-n" aria-hidden="true">2</span><div><b>설치 및 바로가기 만들기</b>를 선택하세요.</div></li>
-        <li><span class="step-n" aria-hidden="true">3</span><div><b>설치</b>를 누르면 홈 화면에 사장님달력 아이콘이 생겨요.</div></li>
+    <div class="ig-os" role="tablist" aria-label="휴대폰 종류 선택">
+      <button type="button" class="ig-os-tab" id="igTabAndroid" role="tab" aria-selected="true" aria-controls="igPanelAndroid" data-os="android">안드로이드 (크롬)</button>
+      <button type="button" class="ig-os-tab" id="igTabIos" role="tab" aria-selected="false" aria-controls="igPanelIos" data-os="ios" tabindex="-1">아이폰 (Safari)</button>
+    </div>
+
+    <!-- 안드로이드 (크롬) -->
+    <div class="ig-panel" id="igPanelAndroid" role="tabpanel" aria-labelledby="igTabAndroid">
+      <ol class="ig-steps">
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="크롬 오른쪽 위 점 세 개 메뉴를 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-frame"/>
+              <rect x="20" y="14" width="212" height="22" rx="11" class="sv-bar"/>
+              <rect x="29" y="23" width="6" height="5" rx="1.5" fill="#A9B1BC"/>
+              <path d="M30.3 23v-1.6a1.7 1.7 0 0 1 3.4 0V23" fill="none" stroke="#A9B1BC" stroke-width="1.2"/>
+              <text x="41" y="29.5" font-size="8.5" class="sv-txt">don-dal.github.io/sbiz-radar</text>
+              <rect x="20" y="46" width="112" height="10" rx="5" class="sv-acc-soft"/>
+              <rect x="20" y="63" width="178" height="7" rx="3.5" class="sv-line"/>
+              <rect x="20" y="75" width="140" height="7" rx="3.5" class="sv-line"/>
+              <circle cx="266" cy="25" r="22" class="sv-ripple"/>
+              <circle cx="266" cy="25" r="16" class="sv-ring"/>
+              <circle cx="266" cy="18.6" r="1.9" class="sv-acc"/>
+              <circle cx="266" cy="25" r="1.9" class="sv-acc"/>
+              <circle cx="266" cy="31.4" r="1.9" class="sv-acc"/>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">1</span><p>오른쪽 위 <b>⋮ (점 3개) 메뉴</b> 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="크롬 메뉴에서 설치 및 바로가기 만들기를 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-frame"/>
+              <rect x="20" y="14" width="66" height="22" rx="11" class="sv-bar"/>
+              <rect x="116" y="4" width="180" height="96" rx="12" fill="#fff" stroke="#D6DBE2" stroke-width="1.3"/>
+              <text x="128" y="22" font-size="8.5" class="sv-txt">새 탭</text>
+              <text x="128" y="38" font-size="8.5" class="sv-txt">방문 기록</text>
+              <text x="128" y="54" font-size="8.5" class="sv-txt">공유</text>
+              <rect x="122" y="60" width="168" height="24" rx="8" class="sv-ring"/>
+              <rect x="130" y="66.5" width="11" height="11" rx="3" class="sv-acc-stroke"/>
+              <path d="M135.5 69.2v5.6M132.7 72h5.6" class="sv-acc-stroke"/>
+              <text x="147" y="76" font-size="9.5" class="sv-acc-txt">설치 및 바로가기 만들기</text>
+              <text x="128" y="96" font-size="8.5" class="sv-txt">설정</text>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">2</span><p><b>설치 및 바로가기 만들기</b> 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="설치 버튼을 눌러 홈 화면에 아이콘을 만드는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-dim"/>
+              <rect x="44" y="8" width="212" height="84" rx="16" fill="#fff" stroke="#D9DEE5" stroke-width="1.3"/>
+              <rect x="58" y="20" width="30" height="30" rx="9" class="sv-acc"/>
+              <rect x="65" y="27" width="16" height="15" rx="3" fill="#fff"/>
+              <rect x="68" y="24.5" width="3.4" height="6" rx="1.7" fill="#fff"/>
+              <rect x="74.6" y="24.5" width="3.4" height="6" rx="1.7" fill="#fff"/>
+              <rect x="65" y="33" width="16" height="1.4" class="sv-acc"/>
+              <text x="96" y="32" font-size="10.5" class="sv-dark">사장님달력</text>
+              <text x="96" y="45.5" font-size="7.8" class="sv-mute">홈 화면에 바로가기가 생겨요</text>
+              <rect x="58" y="62" width="80" height="22" rx="11" class="sv-bar"/>
+              <text x="98" y="76.5" font-size="9" class="sv-txt" text-anchor="middle">취소</text>
+              <rect x="153" y="54" width="98" height="38" rx="19" class="sv-ripple"/>
+              <rect x="162" y="62" width="80" height="22" rx="11" class="sv-acc"/>
+              <text x="202" y="76.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">설치</text>
+              <rect x="157" y="58" width="90" height="30" rx="15" class="sv-ring-open"/>
+              <circle cx="244" cy="20" r="8.5" class="sv-acc"/>
+              <path d="M240.2 20.2l2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">3</span><p><b>설치</b> 누르기 → 홈 화면에 아이콘 생성 완료!</p></div>
+        </li>
       </ol>
     </div>
 
-    <div class="guide">
-      <div class="guide-head">
-        <span class="os-chip apple">iPhone</span>
-        <h3>Safari 브라우저에서</h3>
-      </div>
-      <ol class="steps">
-        <li><span class="step-n" aria-hidden="true">1</span><div>하단 가운데 <b>공유 버튼</b>(네모+화살표)을 누르세요.</div></li>
-        <li><span class="step-n" aria-hidden="true">2</span><div><b>홈 화면에 추가</b>를 선택하세요.</div></li>
-        <li><span class="step-n" aria-hidden="true">3</span><div>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생겨요.</div></li>
+    <!-- 아이폰 (Safari) -->
+    <div class="ig-panel" id="igPanelIos" role="tabpanel" aria-labelledby="igTabIos" hidden>
+      <ol class="ig-steps">
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="사파리 아래쪽 가운데 공유 버튼을 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-frame"/>
+              <rect x="24" y="18" width="118" height="10" rx="5" class="sv-acc-soft"/>
+              <rect x="24" y="36" width="170" height="7" rx="3.5" class="sv-line"/>
+              <rect x="24" y="47" width="130" height="7" rx="3.5" class="sv-line"/>
+              <rect x="22" y="64" width="256" height="24" rx="12" class="sv-bar"/>
+              <path d="M44 71.5l-4.2 4.5 4.2 4.5" class="sv-ic"/>
+              <path d="M78 71.5l4.2 4.5-4.2 4.5" class="sv-ic"/>
+              <path d="M221 70.5h9v11.5l-4.5-3-4.5 3z" class="sv-ic"/>
+              <rect x="257.5" y="72" width="9" height="9" rx="2" class="sv-ic"/>
+              <rect x="261" y="75.5" width="9" height="9" rx="2" class="sv-ic"/>
+              <circle cx="150" cy="76" r="22" class="sv-ripple"/>
+              <circle cx="150" cy="76" r="15" class="sv-ring"/>
+              <rect x="144.6" y="74.4" width="10.8" height="9.6" rx="2.2" class="sv-acc-stroke"/>
+              <path d="M150 79.5V66.4M146.7 69.6L150 66.3l3.3 3.3" class="sv-acc-stroke"/>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">1</span><p>아래 가운데 <b>공유 버튼</b>(↑ 박스) 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="공유 시트에서 홈 화면에 추가를 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" fill="#fff" stroke="#D9DEE5" stroke-width="1.3"/>
+              <rect x="20" y="12" width="15" height="15" rx="4" class="sv-acc"/>
+              <text x="41" y="23.5" font-size="8.5" fill="#374151" font-weight="700">사장님달력</text>
+              <circle cx="272" cy="19.5" r="9" fill="#E9ECF1"/>
+              <path d="M269.4 16.9l5.2 5.2M274.6 16.9l-5.2 5.2" fill="none" stroke="#8B95A1" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="20" y1="34" x2="280" y2="34" stroke="#EEF0F3" stroke-width="1"/>
+              <text x="24" y="48" font-size="8.5" class="sv-txt">복사</text>
+              <rect x="16" y="54" width="268" height="24" rx="9" class="sv-ring"/>
+              <rect x="25.5" y="60.5" width="11" height="11" rx="3" class="sv-acc-stroke"/>
+              <path d="M31 63.2v5.6M28.2 66h5.6" class="sv-acc-stroke"/>
+              <text x="43" y="70.5" font-size="9.5" class="sv-acc-txt">홈 화면에 추가</text>
+              <text x="24" y="91" font-size="8.5" class="sv-txt">즐겨찾기에 추가</text>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">2</span><p>메뉴 내려서 <b>홈 화면에 추가</b> 누르기</p></div>
+        </li>
+        <li class="ig-step">
+          <div class="ig-ill">
+            <svg class="ig-svg" viewBox="0 0 300 104" role="img" aria-label="오른쪽 위 추가 버튼을 누르는 그림">
+              <rect x="8" y="6" width="284" height="92" rx="14" class="sv-dim"/>
+              <rect x="22" y="11" width="256" height="82" rx="16" fill="#fff" stroke="#D9DEE5" stroke-width="1.3"/>
+              <text x="36" y="31" font-size="9.5" fill="#8B95A1" font-weight="600">취소</text>
+              <text x="150" y="31" font-size="9.5" class="sv-dark" text-anchor="middle">홈 화면에 추가</text>
+              <rect x="232" y="16" width="40" height="22" rx="11" class="sv-ring"/>
+              <text x="252" y="31.5" font-size="10" class="sv-acc-txt" text-anchor="middle">추가</text>
+              <line x1="22" y1="42" x2="278" y2="42" stroke="#EEF0F3" stroke-width="1"/>
+              <rect x="60" y="52" width="34" height="34" rx="9" class="sv-acc"/>
+              <rect x="68" y="59" width="18" height="17" rx="3.5" fill="#fff"/>
+              <rect x="71.4" y="56" width="3.6" height="7" rx="1.8" fill="#fff"/>
+              <rect x="78.9" y="56" width="3.6" height="7" rx="1.8" fill="#fff"/>
+              <rect x="68" y="65.5" width="18" height="1.6" class="sv-acc"/>
+              <rect x="104" y="54" width="146" height="20" rx="7" fill="#F5F6F8" stroke="#E3E7ED" stroke-width="1"/>
+              <text x="112" y="67.5" font-size="8.8" fill="#374151" font-weight="700">사장님달력</text>
+              <text x="104" y="87" font-size="7.8" fill="#9CA3AF">don-dal.github.io/sbiz-radar</text>
+            </svg>
+          </div>
+          <div class="ig-cap"><span class="ig-num" aria-hidden="true">3</span><p>오른쪽 위 <b>추가</b> 누르기 → 홈 화면에 아이콘 생성 완료!</p></div>
+        </li>
       </ol>
     </div>
 
-    <p class="sheet-note">※ 설치는 https 주소(또는 localhost)로 열었을 때 동작해요. 파일로 열어도 저장·필터·복사·캘린더는 그대로 작동합니다.</p>
+    <p class="ig-inapp" id="igInapp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v5"/><path d="M12 16.1h.01"/></svg>
+      <span>카카오톡·네이버·인스타 안에서 열었다면, 메뉴(⋮) → '다른 브라우저로 열기'로 크롬·Safari에서 열어 주세요.</span>
+    </p>
+    <p class="ig-note">※ 크롬·Safari 주소창에서 https 주소로 연 뒤 추가해 주세요. 홈 화면 아이콘을 누르면 주소창 없는 전체 화면으로 열려요.</p>
   </div>
 </div>
 
@@ -1452,7 +1616,6 @@
 
   /* ── DOM refs ── */
   var $ = function (id) { return document.getElementById(id); };
-  var bannerEl = $('installBanner');
   var summaryCountEl = $('summaryCount');
   var summaryListEl = $('summaryList');
   var fitBarEl = $('fitBar');
@@ -2570,15 +2733,35 @@
   $('goHomeBtn').addEventListener('click', function () { goTab('home'); });
 
   // install pill
-  $('installBannerOpen').addEventListener('click', function () {
+  var installOpenBtn = $('installOpen');
+  var installTabs = installSheetEl ? installSheetEl.querySelectorAll('.ig-os-tab') : [];
+  var installPanels = { android: $('igPanelAndroid'), ios: $('igPanelIos') };
+  function detectInstallOS() {
+    var ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) return 'android';
+    if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+    if (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+    return 'android';
+  }
+  function selectInstallOS(os) {
+    os = (os === 'ios') ? 'ios' : 'android';
+    for (var i = 0; i < installTabs.length; i++) {
+      var on = installTabs[i].getAttribute('data-os') === os;
+      installTabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      installTabs[i].tabIndex = on ? 0 : -1;
+    }
+    if (installPanels.android) installPanels.android.hidden = os !== 'android';
+    if (installPanels.ios) installPanels.ios.hidden = os !== 'ios';
+    if (sheetBackdrop) sheetBackdrop.setAttribute('data-os', os);
+  }
+  for (var iti = 0; iti < installTabs.length; iti++) {
+    installTabs[iti].addEventListener('click', function () { selectInstallOS(this.getAttribute('data-os')); });
+  }
+  if (installOpenBtn) installOpenBtn.addEventListener('click', function () {
+    selectInstallOS(detectInstallOS());
     openSheet(sheetBackdrop, $('sheetClose'));
   });
-  $('installBannerClose').addEventListener('click', function (e) {
-    e.stopPropagation();
-    bannerEl.hidden = true;
-    safeSet(KEYS.banner, '1');
-  });
-  $('sheetClose').addEventListener('click', function () { closeSheet(sheetBackdrop); });
+  if ($('sheetClose')) $('sheetClose').addEventListener('click', function () { closeSheet(sheetBackdrop); });
   sheetBackdrop.addEventListener('click', function (e) { if (e.target === sheetBackdrop) closeSheet(sheetBackdrop); });
   copyBackdrop.addEventListener('click', function (e) { if (e.target === copyBackdrop) closeSheet(copyBackdrop); });
   checkBackdrop.addEventListener('click', function (e) { if (e.target === checkBackdrop) closeSheet(checkBackdrop); });
@@ -2593,22 +2776,22 @@
     copyArea.focus(); copyArea.select();
     try { copyArea.setSelectionRange(0, copyArea.value.length); } catch (e) {}
   });
-  installNowBtn.addEventListener('click', function () {
-    if (!deferredPrompt) { installQuickEl.hidden = true; return; }
+  if (installNowBtn) installNowBtn.addEventListener('click', function () {
+    if (!deferredPrompt) { if (installQuickEl) installQuickEl.hidden = true; return; }
     var p = deferredPrompt;
     deferredPrompt = null;
-    installQuickEl.hidden = true;
+    if (installQuickEl) installQuickEl.hidden = true;
     try { p.prompt(); } catch (e) {}
     if (p.userChoice && p.userChoice.then) { p.userChoice.then(function () {}, function () {}); }
   });
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    installQuickEl.hidden = false;
+    if (installQuickEl) installQuickEl.hidden = false;
   });
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
-    installQuickEl.hidden = true;
+    if (installQuickEl) installQuickEl.hidden = true;
     showToast('홈 화면에 추가했어요');
   });
 
@@ -2629,7 +2812,7 @@
     if (e.touches.length !== 1) return;
     var t = e.touches[0];
     var tgt = e.target;
-    var inGrab = tgt && tgt.closest && tgt.closest('.sheet-handle, .sheet-head');
+    var inGrab = tgt && tgt.closest && tgt.closest('.ig-handle, .ig-head');
     if (!inGrab || installSheetEl.scrollTop > 0) return;
     installDrag = { id: t.identifier, startY: t.clientY, lastY: t.clientY, startT: Date.now(), dragging: false };
   }, { passive: true });
@@ -2672,7 +2855,6 @@
   });
 
   /* ── Init ── */
-  if (safeGet(KEYS.banner) === '1') bannerEl.hidden = true;
   renderFitOptions();
   updateFitHeader();
   renderAll();
