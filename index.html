@@ -96,6 +96,18 @@
     }
   }
 
+  /* ── Family switcher (형제 달력 바로가기) ──── */
+  .fam-bar{display:flex;gap:6px;padding:12px 16px 0}
+  .fam-pill{
+    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
+    height:32px;padding:0 4px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);color:var(--sub);font-size:12px;font-weight:700;letter-spacing:-.02em;
+    text-decoration:none;white-space:nowrap;line-height:1;
+  }
+  .fam-pill:hover{border-color:var(--emerald-line);color:var(--emerald-deep)}
+  .fam-pill.is-active{background:var(--emerald);border-color:var(--emerald);color:#fff;font-weight:800}
+  @media (max-width:360px){.fam-pill{font-size:11px}}
+
   /* ── Home header (editorial, on canvas) ────── */
   .home-head{padding:18px 2px 0}
   .head-top{display:flex;align-items:center;gap:8px}
@@ -676,6 +688,14 @@
 </head>
 <body>
 <div class="app" id="app">
+
+  <!-- ══════════ Family switcher (형제 달력) ══════════ -->
+  <nav class="fam-bar" aria-label="형제 달력 바로가기">
+    <a class="fam-pill is-active" href="https://hiokk2026-cloud.github.io/sbiz-radar/" aria-current="page">사장님</a>
+    <a class="fam-pill" href="https://hiokk2026-cloud.github.io/work/">직장인·청년</a>
+    <a class="fam-pill" href="https://hiokk2026-cloud.github.io/life/">생활·세금</a>
+    <a class="fam-pill" href="https://hiokk2026-cloud.github.io/baby/">신혼·육아</a>
+  </nav>
 
   <main id="main">
 
