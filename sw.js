@@ -1,6 +1,6 @@
 /* 사장님달력 — lightweight PWA shell service worker.
    Runs only on HTTPS or localhost. index.html itself works on file:// without this file. */
-var CACHE = 'radar-shell-v12';
+var CACHE = 'radar-shell-v13';
 var SHELL = [
   './',
   './index.html',

@@ -750,7 +750,7 @@
       <section class="summary" aria-labelledby="summaryTitle">
         <div class="summary-head">
           <h2 class="summary-title" id="summaryTitle">이번 주 핵심 3건</h2>
-          <span class="summary-count" id="summaryCount">공고·일정 8건 · AI 툴 2개</span>
+          <span class="summary-count" id="summaryCount">공고·일정 8건 · 꿀팁·툴 2개</span>
         </div>
         <ol class="summary-list" id="summaryList"></ol>
       </section>
@@ -826,7 +826,7 @@
     <section class="panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
       <header class="page-head">
         <p class="page-kicker">AI TOOLS</p>
-        <h1>매장에서 바로 쓰는 AI 툴</h1>
+        <h1>사장님 꿀팁·툴</h1>
         <p class="desc">매장에서 바로 쓰는 AI 툴 두 개만 골랐어요. 무료 범위·요금은 2026.12.31 공식 페이지 기준입니다.</p>
       </header>
 
@@ -954,7 +954,7 @@
     </button>
     <button type="button" class="tab" role="tab" id="tab-ai" data-tab="ai" aria-controls="panel-ai" aria-selected="false">
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path d="M18.3 15l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg></span>
-      <span>AI 툴</span>
+      <span>꿀팁·툴</span>
     </button>
     <button type="button" class="tab" role="tab" id="tab-saved" data-tab="saved" aria-controls="panel-saved" aria-selected="false">
       <span class="tab-ico">
@@ -1640,7 +1640,7 @@
 
   /* ── Render: key-3 strip ── */
   function renderSummary(today) {
-    if (summaryCountEl) summaryCountEl.textContent = '공고 ' + GRANTS.length + '건 · 일정 ' + TIMELINE.length + '건 · AI 툴 2개';
+    if (summaryCountEl) summaryCountEl.textContent = '공고 ' + GRANTS.length + '건 · 일정 ' + TIMELINE.length + '건 · 꿀팁·툴 2개';
     var ups = TIMELINE.filter(function (e) { return e.date >= today; }).slice(0, 3);
     if (!ups.length) {
       summaryListEl.innerHTML = '<li class="summary-none">새 공고가 나오면 다음 호에서 정리해 드려요. 아래 지원금 카드와 공식 공고 링크는 그대로 확인할 수 있어요.</li>';
