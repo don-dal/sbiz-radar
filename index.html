@@ -760,6 +760,21 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
   }
+  /* ── 내가 챙긴 돈 (완료 체크 · 진행률) ───────── */
+  .done-prog{margin-top:12px;padding-top:11px;border-top:1px solid var(--line-2)}
+  .summary .done-prog{margin-bottom:6px}
+  .done-prog-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .done-prog-label{font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+  .done-prog-count{font-size:11.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+  .done-prog-count b{color:var(--emerald-dark);font-weight:800;font-size:12.5px}
+  .done-track{height:7px;border-radius:999px;background:var(--fill);overflow:hidden}
+  .done-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#34D399,#047857);transition:width .25s ease}
+  .badge.chk{background:var(--emerald-soft);color:var(--emerald-dark);box-shadow:inset 0 0 0 1px var(--emerald-line)}
+  .card.is-done{border-color:var(--emerald-line);background:#F6FBF9}
+  .card.is-done .card-title{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(4,120,87,.45);text-decoration-thickness:1.5px}
+  .card.is-done .benefit{color:var(--sub)}
+  .tool.tool-done[aria-pressed="true"]{background:var(--emerald-soft);color:var(--emerald-dark)}
+  .tool.tool-done[aria-pressed="true"] svg{color:var(--emerald-dark)}
 </style>
 <script type="application/ld+json">
 {
@@ -827,6 +842,10 @@
         </div>
         <ol class="summary-list" id="summaryList"></ol>
         <p style="margin:10px 0 0;font-size:13px"><a href="https://don-dal.github.io/sbiz-radar/vat/" style="color:var(--emerald-dark);font-weight:700">1월 부가세 신고 대상·준비자료 확인 →</a></p>
+        <div class="done-prog" aria-label="내가 챙긴 일정 진행률">
+          <div class="done-prog-top"><span class="done-prog-label">내가 챙긴 일정</span><span class="done-prog-count"><b id="doneNum">0</b> / <span id="doneTot">0</span></span></div>
+          <div class="done-track" id="doneTrack" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="doneFill"></i></div>
+        </div>
       </section>
 
       <!-- 내 가게 맞춤 설정 (업종 · 지역) -->
@@ -1710,7 +1729,7 @@
     { id: 'closing', label: '마감임박', test: function (g, st) { return st.key === 'closing'; } }
   ];
 
-  var KEYS = { saved: 'radar.saved.v1', banner: 'radar.banner.dismissed.v1', fit: 'radar.fit.v1' };
+  var KEYS = { saved: 'radar.saved.v1', banner: 'radar.banner.dismissed.v1', fit: 'radar.fit.v1', done: 'dondal_done_sbiz_v1' };
   var PANELS = {
     home: document.getElementById('panel-home'),
     calendar: document.getElementById('panel-calendar'),
@@ -1718,7 +1737,7 @@
     saved: document.getElementById('panel-saved')
   };
 
-  var state = { filter: 'all', calFilter: 'all', calMonth: null, fit: loadFit(), saved: loadSaved(), tab: 'home', lastToday: null, open: {} };
+  var state = { filter: 'all', calFilter: 'all', calMonth: null, fit: loadFit(), saved: loadSaved(), done: loadDone(), tab: 'home', lastToday: null, open: {} };
   var MONTH_EN = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
 
   /* ── DOM refs ── */
@@ -1768,6 +1787,7 @@
   var ICON_ARROW = '<svg class="sum-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 12.6v5M9.5 15.1h5"/></svg>';
   var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg>';
+  var ICON_DONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6l4.8 4.8L19.4 6.9"/></svg>';
   var ICON_IMG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><circle cx="8.4" cy="10" r="1.4"/><path d="M4 17l4.6-4.2 3.4 3 3-2.4 4.5 3.8"/></svg>';
 
   /* ── Date helpers (KST, YYYY-MM-DD) ── */
@@ -1796,6 +1816,42 @@
     } catch (e) { return []; }
   }
   function persistSaved() { safeSet(KEYS.saved, JSON.stringify(state.saved)); }
+
+  /* ── 내가 챙긴 돈 (localStorage: dondal_done_sbiz_v1) ── */
+  function loadDone() {
+    var raw = safeGet(KEYS.done);
+    if (!raw) return [];
+    try {
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (id) { return GRANTS.some(function (g) { return g.id === id; }); });
+    } catch (e) { return []; }
+  }
+  function persistDone() { safeSet(KEYS.done, JSON.stringify(state.done)); }
+  function isDone(id) { return state.done.indexOf(id) !== -1; }
+  function renderProgress() {
+    var total = GRANTS.length;
+    var n = GRANTS.filter(function (g) { return isDone(g.id); }).length;
+    var num = $('doneNum'), tot = $('doneTot'), track = $('doneTrack'), fill = $('doneFill');
+    if (!num || !tot || !track || !fill) return;
+    num.textContent = String(n);
+    tot.textContent = String(total);
+    track.setAttribute('aria-valuemax', String(total));
+    track.setAttribute('aria-valuenow', String(n));
+    fill.style.width = total ? Math.round((n / total) * 100) + '%' : '0%';
+  }
+  function toggleDone(id) {
+    var g = getGrant(id);
+    if (!g) return;
+    var i = state.done.indexOf(id);
+    if (i === -1) { state.done.push(id); showToast('챙겼어요 ✓ 내가 챙긴 일정에 반영했어요'); }
+    else { state.done.splice(i, 1); showToast('챙김을 취소했어요'); }
+    persistDone();
+    var today = kstToday();
+    renderGrants(today);
+    renderSaved(today);
+    renderProgress();
+  }
 
   /* ── 내 가게 맞춤 (업종 · 지역) ── */
   function loadFit() {
@@ -1955,12 +2011,14 @@
   function cardHTML(g, today) {
     var st = grantStatus(g, today);
     var saved = state.saved.indexOf(g.id) !== -1;
+    var done = isDone(g.id);
     var open = !!state.open[g.id];
     var h = '';
-    h += '<article class="card' + (st.key === 'closed' ? ' is-closed' : '') + '" id="card-' + g.id + '" data-id="' + g.id + '" aria-labelledby="title-' + g.id + '">';
+    h += '<article class="card' + (st.key === 'closed' ? ' is-closed' : '') + (done ? ' is-done' : '') + '" id="card-' + g.id + '" data-id="' + g.id + '" aria-labelledby="title-' + g.id + '">';
     h += '<div class="card-top">';
     h += '<span class="badge ' + st.tone + '" data-status="' + g.id + '">' + st.badge + '</span>';
     h += '<span class="badge type">' + g.typeLabel + '</span>';
+    if (done) h += '<span class="badge chk">챙김 완료</span>';
     h += '<button type="button" class="save-btn" data-save="' + g.id + '" aria-pressed="' + saved + '" aria-label="' + g.title + (saved ? ' 저장 해제' : ' 저장') + '">' + ICON_STAR + '</button>';
     h += '</div>';
     h += '<h3 class="card-title" id="title-' + g.id + '">' + g.title + '</h3>';
@@ -1993,9 +2051,11 @@
     return h;
   }
   function cardToolsHTML(g) {
+    var done = isDone(g.id);
     var h = '<div class="card-tools">';
     h += '<button type="button" class="tool" data-copy="' + g.id + '">' + ICON_COPY + '<span>요약 복사</span></button>';
-    h += '<button type="button" class="tool" data-ics="' + g.id + '">' + ICON_CAL + '<span>달력 추가</span></button>';
+    if (grantIcsSpec(g)) h += '<button type="button" class="tool" data-ics="' + g.id + '">' + ICON_CAL + '<span>달력 추가</span></button>';
+    h += '<button type="button" class="tool tool-done" data-done="' + g.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + ICON_DONE + '<span>' + (done ? '챙김 완료' : '완료 ✓') + '</span></button>';
     if (g.check) h += '<button type="button" class="tool tool-accent" data-check="' + g.id + '">' + ICON_CHECK + '<span>자격 체크</span></button>';
     h += '<button type="button" class="tool" data-share="' + g.id + '">' + ICON_IMG + '<span>카드 저장</span></button>';
     h += '</div>';
@@ -2021,11 +2081,13 @@
   /* ── Render: saved tab ── */
   function savedItemHTML(g, today) {
     var st = grantStatus(g, today);
+    var done = isDone(g.id);
     var h = '';
-    h += '<article class="card saved-card" data-id="' + g.id + '" aria-labelledby="stitle-' + g.id + '">';
+    h += '<article class="card saved-card' + (done ? ' is-done' : '') + '" data-id="' + g.id + '" aria-labelledby="stitle-' + g.id + '">';
     h += '<div class="card-top">';
     h += '<span class="badge ' + st.tone + '">' + st.badge + '</span>';
     h += '<span class="badge type">' + g.typeLabel + '</span>';
+    if (done) h += '<span class="badge chk">챙김 완료</span>';
     h += '<button type="button" class="save-btn" data-save="' + g.id + '" aria-pressed="true" aria-label="' + g.title + ' 저장 해제">' + ICON_STAR + '</button>';
     h += '</div>';
     h += '<h3 class="card-title" id="stitle-' + g.id + '">' + g.title + '</h3>';
@@ -2734,6 +2796,7 @@
     renderGrants(today);
     renderCalendar(today);
     renderSaved(today);
+    renderProgress();
   }
 
   /* ── Events ── */
@@ -2788,6 +2851,8 @@
       state.open[aid] = open;
       return;
     }
+    var doneBtn = e.target.closest ? e.target.closest('[data-done]') : null;
+    if (doneBtn) { toggleDone(doneBtn.getAttribute('data-done')); return; }
     var saveBtn = e.target.closest ? e.target.closest('[data-save]') : null;
     if (saveBtn) { toggleSave(saveBtn.getAttribute('data-save')); return; }
     var copyBtn = e.target.closest ? e.target.closest('[data-copy]') : null;
